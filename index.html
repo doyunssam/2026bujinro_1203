@@ -1,0 +1,1196 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>2026 부산 고교학점제 박람회 진로상담존</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+/* Layout: 왼쪽 = 자료 넣기 + 학생 목록 / 오른쪽 = 선택한 학생의 응답·학생 설명 자료·교사용 상담 포인트 */
+:root{
+  --bg:#FFF6F3; --surface:#FFFFFF; --surface2:#FFEFF3; --line:#EBD3DC;
+  --ink:#33183F; --ink2:#6E5578; --muted:#9A879F;
+  --pink:#E8456B; --pinkSoft:#FFE1E9; --plum:#3A1C47; --onPlum:#FFF6F3;
+  --lav:#EEE7FF; --lavInk:#5B45A8; --mint:#E2F5EA; --mintInk:#1F7A4B; --sun:#FFF1C9; --sunInk:#8A5A00; --sky:#E3F0FF; --skyInk:#1F5FA8;
+  --onPink:#FFFFFF;
+  --display:"Jua","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1C1220; --surface:#28192E; --surface2:#33203A; --line:#4A3253; --ink:#F8ECF3; --ink2:#D3BCD8; --muted:#A58FAC;
+  --pink:#FF6F8F; --pinkSoft:#4A2235; --plum:#F3D6E8; --onPlum:#1C1220; --lav:#2F2850; --lavInk:#C8BBFF; --mint:#1E3A2B; --mintInk:#8FE0B2;
+  --sun:#3D3216; --sunInk:#FFD777; --sky:#1B2C45; --skyInk:#9CC6FF; --onPink:#2A0F1A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1C1220; --surface:#28192E; --surface2:#33203A; --line:#4A3253; --ink:#F8ECF3; --ink2:#D3BCD8; --muted:#A58FAC;
+  --pink:#FF6F8F; --pinkSoft:#4A2235; --plum:#F3D6E8; --onPlum:#1C1220; --lav:#2F2850; --lavInk:#C8BBFF; --mint:#1E3A2B; --mintInk:#8FE0B2;
+  --sun:#3D3216; --sunInk:#FFD777; --sky:#1B2C45; --skyInk:#9CC6FF; --onPink:#2A0F1A; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.6;margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 50px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top img{height:64px;width:auto;border-radius:12px;border:1px solid var(--line)}
+.top h1{font-size:30px}
+.top p{margin:0;color:var(--ink2);font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+@media (max-width:920px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.panel h2{font-size:21px;margin-bottom:10px}
+.small{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:700}
+.tabs button[aria-selected="true"]{background:var(--plum);border-color:var(--plum);color:var(--onPlum)}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:18px 14px;text-align:center;background:var(--surface2);display:grid;gap:8px;justify-items:center}
+.drop.over{border-color:var(--pink);background:var(--pinkSoft)}
+.btn{border:0;border-radius:999px;padding:9px 18px;font-weight:900;background:var(--pink);color:var(--onPink);font-size:15px}
+.btn.plum{background:var(--plum);color:var(--onPlum)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);font-weight:700}
+.btn.sm{padding:5px 12px;font-size:13.5px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input[type=text],input[type=url],textarea,select{border:1.5px solid var(--line);border-radius:12px;background:var(--surface2);padding:8px 11px;width:100%}
+textarea{resize:vertical;min-height:70px;line-height:1.55}
+label.f{display:block;font-weight:700;font-size:13.5px;margin:10px 0 4px}
+.note{border-radius:12px;padding:8px 12px;font-size:13.5px;line-height:1.5}
+.note.sun{background:var(--sun);color:var(--sunInk)}
+.note.mint{background:var(--mint);color:var(--mintInk)}
+.note.pink{background:var(--pinkSoft);color:var(--pink)}
+.prog{display:grid;gap:6px;margin-top:10px;font-size:13.5px}
+.prog div{display:flex;gap:8px;align-items:center}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:0 0 auto}
+.dot.run{background:var(--sunInk);animation:pulse 1s infinite}
+.dot.ok{background:var(--mintInk)}.dot.bad{background:var(--pink)}
+@keyframes pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.dot.run{animation:none}*{transition:none!important}}
+.list{display:grid;gap:8px;margin-top:6px;max-height:70vh;overflow:auto}
+.folder{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.folder>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:9px 12px;font-weight:900;background:var(--surface2)}
+.folder>summary::-webkit-details-marker{display:none}
+.folder>summary::before{content:"▸";color:var(--pink);transition:transform .15s}
+.folder[open]>summary::before{transform:rotate(90deg)}
+.folder>summary .cnt{margin-left:auto;font-size:12.5px;color:var(--muted);font-weight:700}
+.folder .empty{padding:10px 12px;font-size:13px;text-align:left}
+.boothsel{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:14px;font-weight:700}
+.boothsel select{width:auto;padding:5px 10px}
+.chk{display:flex;gap:6px;align-items:flex-start;font-size:13px;color:var(--ink2);margin-top:10px}
+.chk input{margin-top:3px}
+.p-b1{background:var(--sky);color:var(--skyInk)}.p-b2{background:var(--mint);color:var(--mintInk)}.p-on{background:var(--sun);color:var(--sunInk)}
+/* 교사용 상담 노트 */
+.cn{border:2px solid var(--plum);border-radius:22px;padding:18px 20px;background:var(--surface);display:grid;gap:12px}
+.cn-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:flex-start}
+.cn-top .kick{font-size:12.5px;color:var(--ink2);font-weight:700}
+.cn-top h3{font-size:26px;line-height:1.2}
+.cn-sum{font-size:16.5px;font-weight:700;background:var(--lav);color:var(--lavInk);border-radius:14px;padding:10px 14px}
+.kw{display:flex;gap:6px;flex-wrap:wrap}
+.kw span{background:var(--pinkSoft);color:var(--pink);border-radius:999px;padding:2px 11px;font-size:13px;font-weight:700}
+.cn h4{font-size:18px;margin:0 0 4px}
+.cn-pts{display:grid;gap:8px;counter-reset:pt}
+.cn-pt{border-left:4px solid var(--pink);background:var(--surface2);border-radius:0 12px 12px 0;padding:9px 13px}
+.cn-pt b{display:block}
+.cn-pt b::before{counter-increment:pt;content:counter(pt) ". ";color:var(--pink)}
+.cn-pt p{margin:2px 0 0;font-size:14.5px}
+.cn ul{margin:2px 0;padding-left:20px;font-size:14.5px}
+.cn-warn{background:var(--sun);color:var(--sunInk);border-radius:12px;padding:9px 13px;font-size:14px}
+.cn-act{background:var(--plum);color:var(--onPlum);border-radius:14px;padding:11px 14px}
+.cn-act h4{color:var(--onPlum)}
+.cn-act p{margin:0;font-weight:700;font-size:16px}
+details.more{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:8px 14px}
+details.more>summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;background:var(--surface);border:0;border-bottom:1px solid var(--line);padding:10px 12px;width:100%}
+.item:last-child{border-bottom:0}
+.item:hover{background:var(--surface2)}
+.item[aria-current="true"]{background:var(--pinkSoft)}
+.item b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .meta{grid-column:1/3;display:flex;gap:4px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-ky{background:var(--pinkSoft);color:var(--pink)}.p-ai{background:var(--lav);color:var(--lavInk)}.p-basic{background:var(--surface2);color:var(--ink2)}.p-src{background:var(--sky);color:var(--skyInk)}
+.empty{padding:18px;text-align:center;color:var(--ink2);font-size:14px}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.dtabs button{border:0;background:none;border-radius:10px;padding:6px 12px;font-weight:700;color:var(--ink2)}
+.dtabs button[aria-selected="true"]{background:var(--plum);color:var(--onPlum)}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.dhead h2{font-size:26px;margin:0}
+.actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.qgrid{display:grid;gap:12px}
+.q{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.q .ql{font-weight:700;display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+.qn{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--pink);color:var(--onPink);display:grid;place-items:center;font-size:12.5px;font-weight:900}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-block;border:1.5px solid var(--line);border-radius:10px;padding:4px 11px;font-size:14px;background:var(--surface)}
+.chip input:checked+span{background:var(--pink);border-color:var(--pink);color:var(--onPink);font-weight:700}
+.chip input:focus-visible+span{outline:3px solid var(--plum);outline-offset:2px}
+.q textarea{margin-top:8px;min-height:56px}
+/* 학생 설명 자료 */
+.sheet{background:var(--surface);border:2px solid var(--pink);border-radius:24px;padding:22px;display:grid;gap:14px;max-width:820px}
+.sheet[contenteditable="true"]{outline:3px dashed var(--lavInk);outline-offset:4px}
+.sh-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.sh-top .kick{font-size:13px;color:var(--ink2);font-weight:700;letter-spacing:.02em}
+.sh-top h3{font-size:30px;color:var(--pink);line-height:1.2;margin-top:2px}
+.headline{font-size:17px;font-weight:700;background:var(--sun);color:var(--sunInk);border-radius:14px;padding:10px 14px}
+.sec{border-radius:16px;padding:12px 16px;background:var(--surface2)}
+.sec h4{font-size:19px;margin-bottom:4px;color:var(--ink)}
+.sec p{margin:4px 0}
+.sec ul{margin:4px 0;padding-left:20px}
+.ky{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:8px}
+.ky h5{font-family:var(--display);font-weight:400;font-size:20px;margin:0;color:var(--pink)}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+@media (max-width:620px){.road{grid-template-columns:1fr}}
+.road div{background:var(--surface2);border-radius:12px;padding:8px 10px;font-size:14px}
+.road b{display:block;font-size:12.5px;color:var(--lavInk)}
+.act{background:var(--plum);color:var(--onPlum);border-radius:16px;padding:14px 16px}
+.act h4{color:var(--onPlum)}
+.act p{font-size:18px;font-weight:700;margin:4px 0 0}
+.foot{font-size:12.5px;color:var(--muted)}
+.pt{border-left:4px solid var(--pink);background:var(--surface2);border-radius:0 12px 12px 0;padding:10px 14px;margin-top:10px}
+.pt.lav{border-color:var(--lavInk)}.pt.mint{border-color:var(--mintInk)}.pt.sun{border-color:var(--sunInk)}
+.pt>b{display:block;margin-bottom:2px}
+.pt p{margin:2px 0;font-size:14.5px}.pt ul{margin:4px 0 0;padding-left:18px;font-size:14.5px}
+.quote{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:4px 0;white-space:pre-wrap;word-break:break-word}
+.flow .st{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
+.flow .st:first-child{border-top:0}
+.flow .t{font-family:var(--display);color:var(--pink);font-size:17px;line-height:1.2}
+.flow .t small{display:block;font-family:var(--body);font-size:11.5px;color:var(--muted)}
+.flow p{margin:0 0 3px;font-size:14.5px}
+.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.lockbox{max-width:420px;margin:28px auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.lockbox h2{font-size:24px;margin-bottom:6px}.lockbox p{margin:0 0 12px;color:var(--ink2)}
+.err{color:var(--pink);font-weight:700;font-size:14px;margin:10px 0 0}
+.footnote{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <img src="hero.jpg" alt="내 꿈 썸타는 중 · 진로 전문가 상담실" width="270" height="64">
+    <div><h1>2026 부산 고교학점제 박람회 진로상담존</h1><p>내 꿈 썸타는 중 · 진로 전문가 상담실 — 부스별 학생을 누르면 교사용 상담 포인트가 열려요.</p></div>
+  </header>
+
+  <section class="lockbox" id="lock">
+    <h2>상담 교사 전용</h2>
+    <p>학생 상담 자료는 암호화되어 있어요. 비밀번호를 넣으면 이 기기에서 열려요.</p>
+    <form id="lockForm" autocomplete="off"><label for="pw" class="f" style="margin:0 0 6px">비밀번호</label>
+      <input type="password" id="pw" autocomplete="current-password" required>
+      <button type="submit" class="btn" style="margin-top:10px;width:100%">열기</button></form>
+    <p class="err" id="pwErr" hidden></p>
+    <p class="small" style="margin:10px 0 0">학생 설문 페이지: <a href="survey.html">survey.html</a></p>
+  </section>
+  <div class="grid" id="app" hidden>
+    <!-- ================= 왼쪽 ================= -->
+    <aside style="display:grid;gap:16px;min-width:0">
+      <section class="panel" aria-labelledby="in-h">
+        <h2 id="in-h">설문지 넣기</h2>
+        <div class="boothsel"><label for="boothSel">넣을 폴더</label>
+          <select id="boothSel"><option value="onsite">현장 접수</option><option value="1">1번 부스</option><option value="2">2번 부스</option></select></div>
+        <div class="tabs" role="tablist" aria-label="입력 방법">
+          <button type="button" role="tab" data-in="photo" aria-selected="true">사진</button>
+          <button type="button" role="tab" data-in="pdf" aria-selected="false">PDF</button>
+          <button type="button" role="tab" data-in="hwp" aria-selected="false">한글 파일</button>
+          <button type="button" role="tab" data-in="sheet" aria-selected="false">구글 시트</button>
+          <button type="button" role="tab" data-in="manual" aria-selected="false">직접 입력</button>
+        </div>
+
+        <div class="note sun" id="ghNote" hidden style="margin-bottom:10px">이 사이트에서는 <b>한글 파일 · 구글 시트(붙여넣기·CSV) · 직접 입력</b>과 <b>학생 태블릿 설문</b>을 쓸 수 있어요. 사진·PDF 자동 읽기와 AI 상담 노트는 <a href="https://claude.ai/artifact/B4cGxxq3SAjYwbRWFnYMMC" target="_blank" rel="noopener">Claude 버전</a>에서 돼요.</div>
+        <div data-pane="photo">
+          <div class="drop" id="dropPhoto">
+            <b>설문지 사진을 끌어다 놓거나</b>
+            <label class="btn sm" for="photoInput">사진 고르기</label>
+            <input type="file" id="photoInput" accept="image/*" multiple hidden>
+            <span class="small">현장 접수 학생의 설문지를 찍어 올리세요 · 사진 1장 = 학생 1명 · 태블릿은 바로 촬영돼요</span>
+          </div>
+        </div>
+        <div data-pane="pdf" hidden>
+          <div class="drop" id="dropPdf">
+            <b>스캔한 설문지 PDF를 끌어다 놓거나</b>
+            <label class="btn sm" for="pdfInput">PDF 고르기</label>
+            <input type="file" id="pdfInput" accept="application/pdf" hidden>
+            <span class="small">PDF 1쪽 = 학생 1명 · 최대 30쪽</span>
+          </div>
+        </div>
+        <div data-pane="hwp" hidden>
+          <div class="drop" id="dropHwp">
+            <b>설문 한글 파일(.hwp·.hwpx)을 끌어다 놓거나</b>
+            <label class="btn sm" for="hwpInput">한글 파일 고르기</label>
+            <input type="file" id="hwpInput" accept=".hwp,.hwpx,.json" multiple hidden>
+            <span class="small">파일 1개 = 학생 1명 · 여러 개 한 번에 가능 · AI 없이 바로 읽어요<br>준비된 상담 노트 묶음 파일(.json)도 여기에 올리면 부스 폴더째 들어와요</span>
+          </div>
+        </div>
+        <div data-pane="sheet" hidden>
+          <label class="f" for="sheetUrl">구글 시트 주소</label>
+          <input type="url" id="sheetUrl" placeholder="https://docs.google.com/spreadsheets/d/…">
+          <div class="actions" style="margin-top:8px"><button type="button" class="btn sm" id="sheetLoad">시트 불러오기</button><span class="small">구글 폼 응답 시트도 돼요</span></div>
+          <p class="small" style="margin:12px 0 4px"><b>연결이 안 되면</b> 시트에서 칸을 복사해 붙여 넣거나, CSV·엑셀 파일을 올리세요.</p>
+          <textarea id="pasteBox" placeholder="시트에서 머리글 줄까지 선택 → Ctrl+C → 여기에 Ctrl+V"></textarea>
+          <div class="actions" style="margin-top:8px">
+            <button type="button" class="btn ghost sm" id="pasteLoad">붙여 넣은 표 읽기</button>
+            <label class="btn ghost sm" for="csvInput">CSV·엑셀 파일</label>
+            <input type="file" id="csvInput" accept=".csv,.xlsx,.xls,text/csv" hidden>
+          </div>
+        </div>
+        <div data-pane="manual" hidden>
+          <p class="small" style="margin:0 0 8px">학생과 이야기하며 바로 입력할 때 쓰세요.</p>
+          <button type="button" class="btn sm" id="manualNew">새 학생 응답 입력하기</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="autoNote" checked><span>사진·PDF·한글 파일을 읽으면 <b>교사용 상담 노트도 AI로 바로 만들기</b></span></label>
+        <div class="prog" id="prog" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="list-h">
+        <div class="dhead" style="margin:0 0 6px"><h2 id="list-h" style="font-size:21px">부스별 학생</h2><span class="small" id="count"></span></div>
+        <div class="list" id="list"></div>
+        <p class="small" id="storeNote" style="margin:8px 0 0"></p>
+      </section>
+    </aside>
+
+    <!-- ================= 오른쪽 ================= -->
+    <main class="panel" id="detail" aria-live="polite"></main>
+  </div>
+  <p class="footnote">계열별 과목은 「2027 예비 고등학생을 위한 고교학점제 워크북」의 2022 개정 교육과정 과목표를 바탕으로 했어요. 학교마다 개설 과목이 다를 수 있어요.</p>
+</div>
+
+<script>
+(() => {
+"use strict";
+/* ================= 설문 구조 ================= */
+const OPTS = {
+  q1: ["정해졌다", "2~3개 중에서 고민 중이다", "아직 없다"],
+  q3: ["인문","사회","자연","공학","의약","교육","예체능","아직 모르겠다"],
+  q5: ["국어","수학","영어","사회","역사","과학","기술·가정","정보","체육","예술","제2외국어·한문"],
+  q7: ["잘 알고 있다", "들어 본 적은 있다", "오늘 처음 들었다"],
+  q8: ["계획을 세우고 대부분 지킨다", "계획은 세우지만 잘 못 지킨다", "그날그날 정해서 한다", "따로 계획하지 않는다"],
+  q9: ["스마트폰·SNS","게임","피곤함·수면 부족","왜 공부해야 하는지 모르겠음","무엇부터 해야 할지 모르겠음","공부 환경(소음 등)"],
+};
+OPTS.q6 = OPTS.q5;
+const QS = [
+  ["q1","나는 희망 진로(직업)가 정해져 있나요?","radio"],
+  ["q2","내가 좋아해서 시간 가는 줄 모르는 활동과, 주변에서 \"잘한다\"는 말을 듣는 일은?","text"],
+  ["q3","가장 관심 있는 계열은? (최대 2개)","check"],
+  ["q4","관심 계열(또는 직업)에서 가장 해 보고 싶은 일과 그 이유는?","text"],
+  ["q5","내가 좋아하거나 잘하는 과목은? (+ 이유)","check"],
+  ["q6","내가 싫어하는 과목은? (+ 이유)","check"],
+  ["q7","고교학점제에 대해 얼마나 알고 있나요?","radio"],
+  ["q8","공부 계획은 어떻게 하고 있나요?","radio"],
+  ["q9","공부에 집중하기 어렵게 만드는 것은? (최대 2개)","check"],
+  ["q10","진로와 관련해 요즘 가장 고민되는 것은? 언제, 왜 생겼나요?","text"],
+];
+const EMPTY = () => ({ q1:"", q2:"", q3:[], q4:"", q5:[], q5r:"", q6:[], q6r:"", q7:"", q8:"", q9:[], q10:"" });
+
+/* ================= 계열 자료 (2022 개정 교육과정 과목명) ================= */
+const KY = {
+  "인문": { desc:"사람과 사회를 이해하는 진로", majors:["국어국문학과","영어영문학과","사학과","철학과","문예창작학과"], jobs:["작가","번역가","학예연구사","기자"],
+    g:["문학","독서와 작문","화법과 언어","세계사","현대사회와 윤리"], c:["주제 탐구 독서","문학과 영상","동아시아 역사 기행","윤리와 사상","인문학과 윤리","영미 문학 읽기"], f:["독서 토론과 글쓰기","언어생활 탐구","역사로 탐구하는 현대 세계"],
+    need:["국어","영어","사회","역사","제2외국어·한문"], act:"관심 주제의 책을 골라 읽고 독서 토론·주제 탐구 보고서로 이어 가기" },
+  "사회": { desc:"사람과 사회를 이해하는 진로 (상경 포함)", majors:["경영학과","경제학과","법학과","행정학과","미디어커뮤니케이션학과","사회학과"], jobs:["경영 컨설턴트","변호사","공무원","PD·기자"],
+    g:["사회와 문화","세계시민과 지리","확률과 통계","독서와 작문"], c:["정치","법과 사회","경제","국제 관계의 이해","경제 수학"], f:["사회문제 탐구","금융과 경제생활","매체 의사소통","실용 통계"],
+    need:["사회","수학","국어","영어"], act:"뉴스 속 사회 문제 하나를 골라 자료를 모으고 내 의견 정리해 보기" },
+  "자연": { desc:"과학과 기술로 미래를 만드는 진로", majors:["수학과","물리학과","화학과","생명과학과","천문우주학과","통계학과"], jobs:["연구원","데이터 분석가","기상 전문가","과학 교사"],
+    g:["대수","미적분Ⅰ","확률과 통계","물리학","화학","생명과학","지구과학"], c:["미적분Ⅱ","기하","역학과 에너지","물질과 에너지","세포와 물질대사","지구시스템과학","행성우주과학"], f:["수학과제 탐구","융합과학 탐구","기후변화와 환경생태"],
+    need:["수학","과학"], act:"궁금한 자연 현상 하나를 정해 간단한 실험·관찰 기록 남겨 보기" },
+  "공학": { desc:"과학과 기술로 미래를 만드는 진로", majors:["기계공학과","전자공학과","컴퓨터공학과","건축학과","화학공학과","인공지능학과"], jobs:["소프트웨어 개발자","로봇 공학자","건축가","반도체 엔지니어"],
+    g:["대수","미적분Ⅰ","확률과 통계","물리학","화학","정보"], c:["미적분Ⅱ","기하","역학과 에너지","전자기와 양자","인공지능 수학","인공지능 기초","로봇과 공학세계","데이터 과학"], f:["창의 공학 설계","소프트웨어와 생활","융합과학 탐구"],
+    need:["수학","과학","정보","기술·가정"], act:"코딩·메이커 활동이나 생활 속 불편함을 해결하는 작은 발명 아이디어 만들어 보기" },
+  "의약": { desc:"과학과 기술로 미래를 만드는 진로 (의약·보건)", majors:["의예과","간호학과","약학과","치의예과","물리치료학과","보건행정학과"], jobs:["의사","간호사","약사","물리치료사"],
+    g:["대수","미적분Ⅰ","확률과 통계","화학","생명과학"], c:["세포와 물질대사","생물의 유전","물질과 에너지","화학 반응의 세계","인간과 심리","보건"], f:["융합과학 탐구","과학의 역사와 문화"],
+    need:["과학","수학"], act:"건강·질병 관련 기사나 책을 읽고, 봉사·직업인 인터뷰로 실제 일 알아보기" },
+  "교육": { desc:"사람을 키우는 진로", majors:["교육학과","초등교육과","유아교육과","특수교육과","국어·수학 등 교과교육과"], jobs:["교사","교육 연구원","청소년 상담사","에듀테크 기획자"],
+    g:["사회와 문화","독서와 작문","가르치고 싶은 교과의 일반 선택 과목"], c:["교육의 이해","인간과 심리","윤리와 사상","가르치고 싶은 교과의 진로 선택 과목"], f:["독서 토론과 글쓰기","아동발달과 부모"],
+    need:["국어"], act:"친구에게 개념을 설명해 주는 멘토링, 어린이 대상 봉사 활동 경험 쌓기" },
+  "예체능": { desc:"창의성과 재능으로 미래를 표현하는 진로", majors:["음악학과","미술학과","디자인학과","체육교육과","스포츠과학과","연극영화과"], jobs:["디자이너","연주자","스포츠 트레이너","영상 크리에이터"],
+    g:["음악","미술","연극","체육1·체육2"], c:["음악 연주와 창작","음악 감상과 비평","미술 창작","미술 감상과 비평","스포츠 과학","스포츠 문화","문학과 영상"], f:["음악과 미디어","미술과 매체","스포츠 생활1·2"],
+    need:["예술","체육"], act:"작품·기록을 꾸준히 모아 나만의 포트폴리오 시작하기" },
+};
+const SUBJ2KY = { "국어":["인문","교육"], "영어":["인문","사회"], "사회":["사회"], "역사":["인문"], "수학":["자연","공학"], "과학":["자연","의약","공학"], "정보":["공학"], "기술·가정":["공학"], "체육":["예체능"], "예술":["예체능"], "제2외국어·한문":["인문"] };
+const ZONES = {
+  credit:"Ⅰ 고교학점제 이해존 (OX 미로탈출 · 학교 밖에서도 배울 수 있어요)",
+  learn:"Ⅱ 드림픽 배움존 (질문으로 여는 교실 · 다르게 배우는 교실)",
+  subject:"Ⅲ 진로 탐색존 · 과목 선택 알아보기",
+  tree:"Ⅲ 진로 탐색존 · 진로 잇(it)다",
+  test:"적성검사 Zone",
+  univ:"Ⅳ 대학 입시 연계존 (전공원정대 · 생활기록부 · 수시와 정시)",
+};
+const CREDIT_FACTS = [
+  "고교학점제는 학생이 기초 소양과 기본 학력을 바탕으로 진로·적성에 따라 과목을 선택하고, 이수 기준에 도달한 과목의 학점을 취득·누적해 졸업하는 제도예요.",
+  "1학년은 공통 과목 중심으로 배우고, 2·3학년은 진로와 적성에 맞게 고른 선택 과목(일반·진로·융합 선택)을 들어요.",
+  "과목마다 수업 횟수의 2/3 이상 출석하고, 공통 과목은 학업 성취율 40% 이상이어야 학점을 받아요. 3년 동안 192학점 이상을 채우면 졸업해요.",
+  "학교에 듣고 싶은 과목이 없으면 공동교육과정(오프라인·온라인)이나 부산온라인학교로 들을 수 있어요."
+];
+
+/* ================= 도우미 ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => "s" + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const mdhm = t => { const d = new Date(t); return (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); };
+const asList = v => Array.isArray(v) ? v : (v ? String(v).split(/\s*[,|·\/;]\s*|\n/).filter(Boolean) : []);
+function pickOne(v, opts){
+  const s = String(v || "").replace(/\s/g,""); if (!s) return "";
+  return opts.find(o => s.includes(o.replace(/\s/g,""))) || opts.find(o => o.replace(/\s/g,"").includes(s)) || "";
+}
+function pickMany(v, opts, max){
+  const raw = Array.isArray(v) ? v.join(",") : String(v || "");
+  const found = opts.filter(o => {
+    const key = o.replace(/\s/g,"");
+    if (raw.replace(/\s/g,"").includes(key)) return true;
+    if (o === "기술·가정" && /기술|가정/.test(raw)) return true;
+    if (o === "예술" && /미술|음악|예술/.test(raw)) return true;
+    if (o === "제2외국어·한문" && /제2외국어|한문|외국어/.test(raw)) return true;
+    if (o === "스마트폰·SNS" && /스마트폰|SNS|핸드폰|휴대폰/i.test(raw)) return true;
+    if (o === "피곤함·수면 부족" && /피곤|수면|잠/.test(raw)) return true;
+    if (o === "공부 환경(소음 등)" && /환경|소음/.test(raw)) return true;
+    if (o === "왜 공부해야 하는지 모르겠음" && /왜\s*공부/.test(raw)) return true;
+    if (o === "무엇부터 해야 할지 모르겠음" && /무엇부터|뭐부터/.test(raw)) return true;
+    return false;
+  });
+  // '과학'이 '사회과학' 등에 잘못 걸리지 않게 단순 처리: 그대로 둠
+  return max ? found.slice(0, max) : found;
+}
+function normalize(raw){
+  const a = EMPTY();
+  a.q1 = pickOne(raw.q1, OPTS.q1);
+  a.q2 = String(raw.q2 || "").trim();
+  a.q3 = pickMany(raw.q3, OPTS.q3);
+  a.q4 = String(raw.q4 || "").trim();
+  a.q5 = pickMany(raw.q5, OPTS.q5); a.q5r = String(raw.q5r || "").trim();
+  a.q6 = pickMany(raw.q6, OPTS.q6).filter(x => !a.q5.includes(x)); a.q6r = String(raw.q6r || "").trim();
+  a.q7 = pickOne(raw.q7, OPTS.q7) || (/처음/.test(raw.q7||"") ? "오늘 처음 들었다" : /들어/.test(raw.q7||"") ? "들어 본 적은 있다" : /잘/.test(raw.q7||"") ? "잘 알고 있다" : "");
+  a.q8 = pickOne(raw.q8, OPTS.q8) || (/대부분/.test(raw.q8||"") ? OPTS.q8[0] : /못/.test(raw.q8||"") ? OPTS.q8[1] : /그날/.test(raw.q8||"") ? OPTS.q8[2] : /따로|안/.test(raw.q8||"") ? OPTS.q8[3] : "");
+  a.q9 = pickMany(raw.q9, OPTS.q9);
+  a.q10 = String(raw.q10 || "").trim();
+  return a;
+}
+
+/* ================= 상태 · 저장 ================= */
+let students = [], selId = null, view = "points", editing = false;
+let db = null, col = null, sample = null, sampleImages = false, mcp = null, downloads = null;
+const saveTimers = {};
+function persist(s){
+  if (!col || s.isSample) return;
+  clearTimeout(saveTimers[s.id]);
+  saveTimers[s.id] = setTimeout(async () => {
+    try { await col.doc(s.id).set(JSON.parse(JSON.stringify(s))); }
+    catch (e) { $("#storeNote").textContent = "저장하지 못했어요. 연결을 확인해 주세요."; }
+  }, 500);
+}
+async function removeStudent(s){
+  students = students.filter(x => x.id !== s.id);
+  if (col) { try { await col.doc(s.id).delete(); } catch (e) {} }
+  selId = students[0]?.id || null; renderList(); renderDetail();
+}
+function addStudent(answers, source, nick, extra = {}){
+  const s = Object.assign({ id: uid(), createdAt: Date.now(), source, nick: nick || "", grade: "", booth: $("#boothSel").value, answers, material: null, materialBy: "", memo: "", unclear: [], coachNote: null, coachBy: "" }, extra);
+  s.material = basicMaterial(s); s.materialBy = "basic";
+  students.unshift(s); persist(s); return s;
+}
+
+/* ---- 이 기기 저장소 (GitHub 사이트용) ---- */
+const LS_KEY = "jinro-coach-v1";
+function lsAll(){ try { return JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { return {}; } }
+function lsSave(o){ try { localStorage.setItem(LS_KEY, JSON.stringify(o)); return true; } catch (e) { return false; } }
+const localCol = {
+  orderBy(){ return this; }, limit(){ return this; },
+  async get(){ return { docs: Object.values(lsAll()).map(d => ({ data: () => d })) }; },
+  doc(id){ return { async set(v){ const o = lsAll(); o[id] = v; if (!lsSave(o)) throw new Error("storage"); }, async delete(){ const o = lsAll(); delete o[id]; lsSave(o); } }; }
+};
+
+/* ---- 암호화된 사전 접수 자료 ---- */
+const b64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+async function decryptBundle(pw){
+  const res = await fetch("students.enc.json", { cache: "no-store" });
+  if (!res.ok) throw { code: "nofile" };
+  const e = await res.json();
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(e.salt), iterations: e.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  try { const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(e.iv) }, key, b64(e.data)); return JSON.parse(new TextDecoder().decode(plain)); }
+  catch (err) { throw { code: "badpw" }; }
+}
+
+/* ---- 학생 태블릿 설문(survey.html) 응답 가져오기 ---- */
+function mergeTablet(){
+  let arr = []; try { arr = JSON.parse(localStorage.getItem("ssum-responses") || "[]") || []; } catch (e) {}
+  let n = 0;
+  for (const r of arr) {
+    if (!r || !r.id) continue;
+    const id = "t_" + String(r.id).replace(/[^A-Za-z0-9_-]/g, "");
+    if (students.some(x => x.id === id)) continue;
+    const a = EMPTY(); Object.keys(a).forEach(k => { if (r[k] !== undefined) a[k] = Array.isArray(a[k]) ? (Array.isArray(r[k]) ? r[k] : asList(r[k])) : String(r[k] || ""); });
+    const s = { id, createdAt: Number(r.createdAt) || Date.now(), source: "태블릿 설문 #" + (r.no || ""), nick: String(r.nick || ("#" + (r.no || ""))).slice(0, 24),
+      grade: "", booth: "onsite", answers: a, material: null, materialBy: "basic", memo: "", unclear: [], coachNote: null, coachBy: "" };
+    students.push(s); persist(s); n++;
+  }
+  return n;
+}
+
+async function boot(bundle){
+  const use = n => (window.claude && window.claude.use) ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+  const [d, u, sm, m, dl] = await Promise.all([use("db"), use("user"), use("sample"), use("mcp"), use("downloads")]);
+  db = d; sample = sm; mcp = m; downloads = dl;
+  if (sample) { try { const lim = await sample.limits(); sampleImages = !!lim.images; } catch (e) { sampleImages = false; } }
+  if (!sampleImages) { $("#ghNote").hidden = false; $("#autoNote").closest("label").hidden = true; }
+  if (db && u) { try { col = db.collection("data/users/" + await u.id()); } catch (e) { col = null; } }
+  if (!col) col = localCol;
+  try {
+    const snap = await col.orderBy("createdAt", "desc").limit(500).get();
+    students = snap.docs.map(x => x.data()).filter(x => x && x.answers);
+  } catch (e) {}
+  let added = 0;
+  for (const x of (bundle || [])) {
+    if (!x || !x.answers || students.some(y => y.id === x.id)) continue;
+    const s = Object.assign({ material: null, materialBy: "basic", memo: "", unclear: [] }, x); students.push(s); persist(s); added++;
+  }
+  mergeTablet();
+  $("#storeNote").textContent = col === localCol
+    ? "상담 기록은 이 기기 브라우저에만 저장돼요. 다른 기기·다른 브라우저에서는 비밀번호로 다시 열면 사전 접수 학생이 다시 들어와요."
+    : "상담 기록은 선생님 계정에만 저장돼요.";
+  if (!students.length) { const s = addSample(); selId = s.id; }
+  else selId = (students.find(s => s.booth === "1") || students[0]).id;
+  renderList(); renderDetail();
+  const refreshTablet = () => { if (mergeTablet()) renderList(); };
+  addEventListener("focus", refreshTablet); addEventListener("storage", e => { if (e.key === "ssum-responses") refreshTablet(); });
+}
+
+async function unlock(pw){
+  const err = $("#pwErr"); err.hidden = true;
+  let bundle;
+  try { bundle = await decryptBundle(pw); }
+  catch (e) { err.hidden = false; err.textContent = e && e.code === "badpw" ? "비밀번호가 맞지 않아요." : "자료 파일을 불러오지 못했어요. 인터넷 연결을 확인하고 새로 고침 해 주세요."; return false; }
+  try { sessionStorage.setItem("jinro-pw", pw); } catch (e) {}
+  $("#lock").hidden = true; $("#app").hidden = false;
+  await boot(bundle); return true;
+}
+$("#lockForm").addEventListener("submit", e => { e.preventDefault(); unlock($("#pw").value); });
+(function(){ let pw = null; try { pw = sessionStorage.getItem("jinro-pw"); } catch (e) {} if (pw) unlock(pw); else $("#pw").focus(); })();
+
+function addSample(){
+  const a = { q1:"2~3개 중에서 고민 중이다", q2:"좋아하는 것: 친구들이랑 영상 편집하기, 레고로 뭔가 만들기\n잘하는 것: 수학 문제 설명해 주기. 친구가 이해하면 뿌듯해요.",
+    q3:["공학","교육"], q4:"게임이나 앱을 직접 만들어 보고 싶다. 내가 만든 걸 다른 사람이 재미있게 쓰면 좋을 것 같아서.",
+    q5:["수학","정보"], q5r:"답이 딱 떨어지는 게 좋고, 코딩 시간이 재밌어요.", q6:["국어","과학"], q6r:"국어는 지문이 길어서 집중이 안 되고, 과학은 외울 게 많아요.",
+    q7:"들어 본 적은 있다", q8:"계획은 세우지만 잘 못 지킨다", q9:["스마트폰·SNS","무엇부터 해야 할지 모르겠음"],
+    q10:"공학이랑 교육 둘 다 관심 있는데 뭘 골라야 할지 모르겠어요. 부모님은 선생님이 안정적이라고 하시는데 저는 개발자도 하고 싶어요." };
+  const s = { id:"sample", createdAt: Date.now(), source:"예시", nick:"예시 학생", answers:a, material:null, materialBy:"basic", memo:"", unclear:[], isSample:true };
+  s.material = basicMaterial(s); students.push(s); return s;
+}
+
+/* ================= 입력 탭 ================= */
+document.querySelectorAll("[data-in]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-in]").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll("[data-pane]").forEach(p => p.hidden = p.dataset.pane !== b.dataset.in);
+});
+function progRow(label){
+  const el = document.createElement("div");
+  el.innerHTML = `<span class="dot run"></span><span></span>`; el.lastChild.textContent = label;
+  $("#prog").prepend(el);
+  return (state, text) => { el.firstChild.className = "dot " + state; if (text) el.lastChild.textContent = text; };
+}
+function wireDrop(zone, onFiles){
+  zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("over"); });
+  zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+  zone.addEventListener("drop", e => { e.preventDefault(); zone.classList.remove("over"); onFiles([...e.dataTransfer.files]); });
+}
+
+/* ---- AI로 응답지 읽기 ---- */
+const READ_PROMPT = (extraText) => `다음 이미지는 중학교 3학년 학생이 작성한 「나의 진로·학업 설계 사전 설문」 응답지입니다.
+체크(✓, ○, ×, 색칠 등)된 보기와 손글씨 답을 읽어, 아래 형식의 JSON 객체 하나로만 답하세요.
+- 선택형 답은 반드시 아래 보기 문구 그대로 적으세요. 체크가 없으면 빈 값.
+- 손글씨는 학생이 쓴 그대로 옮기고, 읽을 수 없는 글자는 (?)로 표시하세요. 내용을 지어내지 마세요.
+- 이 이미지가 설문 응답지가 아니면 {"notSurvey": true} 만 답하세요.
+보기:
+q1: ${JSON.stringify(OPTS.q1)}
+q3 (최대 2개): ${JSON.stringify(OPTS.q3)}
+q5, q6 (여러 개): ${JSON.stringify(OPTS.q5)}
+q7: ${JSON.stringify(OPTS.q7)}
+q8: ${JSON.stringify(OPTS.q8)}
+q9 (최대 2개): ${JSON.stringify(OPTS.q9)}
+형식:
+{"nick":"이름이나 별명이 적혀 있으면","grade":"학년이 적혀 있으면 예: 중학교 3학년","q1":"","q2":"2번 서술(좋아하는 활동·잘하는 일)","q3":[],"q4":"4번 서술","q5":[],"q5r":"5번 과목을 고른 이유","q6":[],"q6r":"6번 싫어하는 이유","q7":"","q8":"","q9":[],"q10":"10번 서술","unclear":["읽기 어려웠던 문항 번호와 이유"]}
+${extraText ? "\n참고: 이 쪽에서 추출한 글자(있으면 함께 활용):\n" + extraText.slice(0, 4000) : ""}`;
+
+async function readImage(blob, label, source){
+  const done = progRow(label + " 읽는 중…");
+  try {
+    const r = await sample.json(READ_PROMPT(blob.__text || ""), { images: [blob], modelTier: "default" });
+    if (!r || r.notSurvey) { done("bad", label + ": 설문 응답지를 찾지 못했어요."); return null; }
+    const s = addStudent(normalize(r), source, String(r.nick || "").slice(0, 20), { grade: String(r.grade || "").slice(0, 20), unclear: Array.isArray(r.unclear) ? r.unclear.slice(0,5).map(String) : [] });
+    done("ok", label + " → " + (s.nick || "이름 없음") + " 추가됨" + (s.unclear.length ? " (확인 필요 문항 있음)" : ""));
+    selId = s.id; view = "points"; renderList(); renderDetail();
+    await maybeAutoNote(s);
+    return s;
+  } catch (e) {
+    const msg = { not_granted: "AI 사용을 허용하지 않아 읽지 못했어요.", rate_limited: "요청이 많아요. 잠시 뒤 다시 시도해 주세요.", image_rejected: "이 사진은 읽을 수 없는 형식이에요.", invalid_json: "읽은 결과를 정리하지 못했어요. 다시 시도해 주세요." }[e && e.code] || "읽지 못했어요. 다시 시도해 주세요.";
+    done("bad", label + ": " + msg); return null;
+  }
+}
+async function handlePhotos(files){
+  files = files.filter(f => /^image\//.test(f.type));
+  if (!files.length) return;
+  if (!sampleImages) { progRow("")("bad", "이 화면에서는 사진 자동 읽기를 쓸 수 없어요."); return; }
+  for (let i = 0; i < files.length; i++) await readImage(files[i], `사진 ${i+1}/${files.length}`, "사진");
+}
+$("#photoInput").onchange = e => { handlePhotos([...e.target.files]); e.target.value = ""; };
+wireDrop($("#dropPhoto"), handlePhotos);
+
+async function handlePdf(files){
+  const f = files.find(x => /pdf$/i.test(x.name) || x.type === "application/pdf"); if (!f) return;
+  if (!window.pdfjsLib) { progRow("")("bad", "PDF 도구를 불러오지 못했어요. 새로 고침 해 주세요."); return; }
+  if (!sampleImages) { progRow("")("bad", "이 화면에서는 PDF 자동 읽기를 쓸 수 없어요."); return; }
+  const done = progRow("PDF 여는 중…");
+  try {
+    const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+    const n = Math.min(pdf.numPages, 30);
+    done("ok", `PDF ${pdf.numPages}쪽 확인` + (pdf.numPages > 30 ? " (앞 30쪽만 읽어요)" : ""));
+    for (let p = 1; p <= n; p++) {
+      const page = await pdf.getPage(p);
+      const vp = page.getViewport({ scale: 1 });
+      const scale = Math.min(2.2, 1600 / Math.max(vp.width, vp.height));
+      const v2 = page.getViewport({ scale });
+      const c = document.createElement("canvas"); c.width = Math.round(v2.width); c.height = Math.round(v2.height);
+      const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+      await page.render({ canvasContext: ctx, viewport: v2 }).promise;
+      let text = ""; try { const tc = await page.getTextContent(); text = tc.items.map(i => i.str).join(" ").trim(); } catch (e) {}
+      const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.88));
+      blob.__text = text.length > 40 ? text : "";
+      await readImage(blob, `PDF ${p}/${n}쪽`, "PDF");
+    }
+  } catch (e) { done("bad", "PDF를 열지 못했어요. 암호가 걸려 있지 않은지 확인해 주세요."); }
+}
+$("#pdfInput").onchange = e => { handlePdf([...e.target.files]); e.target.value = ""; };
+wireDrop($("#dropPdf"), handlePdf);
+
+/* ---- 표(시트·붙여넣기·CSV) ---- */
+function mapHeaders(headers){
+  const map = {}; let last = null;
+  headers.forEach((h, i) => {
+    const t = String(h || "").replace(/\s+/g, " ").trim(); if (!t) return;
+    const num = (t.match(/^\s*(\d{1,2})\s*[.)번]?/) || [])[1];
+    let k = null;
+    if (/이름|별명|닉네임|성명/.test(t) && !num) k = "nick";
+    else if (/이유/.test(t) && (num === "5" || num === "6")) k = "q" + num + "r";
+    else if (/이유/.test(t) && !num && (last === "q5" || last === "q6")) k = last + "r";
+    else if (num && +num >= 1 && +num <= 10) k = "q" + num;
+    else if (/희망 ?진로|진로\(직업\)/.test(t)) k = "q1";
+    else if (/시간 가는|잘한다/.test(t)) k = "q2";
+    else if (/관심 ?있는 ?계열|관심 계열은/.test(t)) k = "q3";
+    else if (/해 ?보고 ?싶은|끌리/.test(t)) k = "q4";
+    else if (/좋아하거나 ?잘하는 ?과목|좋아하는 ?과목/.test(t)) k = "q5";
+    else if (/싫어하는 ?과목/.test(t)) k = "q6";
+    else if (/고교학점제/.test(t)) k = "q7";
+    else if (/공부 ?계획/.test(t)) k = "q8";
+    else if (/집중/.test(t)) k = "q9";
+    else if (/고민/.test(t)) k = "q10";
+    else if (/학교|학년|반|번호/.test(t) && !num) k = "meta" + i;
+    if (k && !(k in map)) { map[k] = i; if (/^q(5|6)$/.test(k)) last = k; else if (!/r$/.test(k)) last = k; }
+  });
+  return map;
+}
+async function aiMapHeaders(headers){
+  if (!sample) return null;
+  try {
+    const r = await sample.json(`다음은 설문 응답 표의 머리글 목록입니다(0부터 번호). 각 머리글이 아래 항목 중 무엇인지 대응시켜 JSON 객체 하나로만 답하세요. 해당 없으면 빼세요.
+항목: nick(이름·별명), q1(희망 진로 결정 여부), q2(좋아하는 활동·잘하는 일), q3(관심 계열), q4(해 보고 싶은 일과 이유), q5(좋아하거나 잘하는 과목), q5r(5번 이유), q6(싫어하는 과목), q6r(6번 이유), q7(고교학점제 인지), q8(공부 계획), q9(집중 방해), q10(진로 고민)
+형식 예: {"q1": 2, "q3": 4}
+머리글: ${JSON.stringify(headers.map((h, i) => i + ": " + h))}`, { modelTier: "quick" });
+    return r && typeof r === "object" ? r : null;
+  } catch (e) { return null; }
+}
+async function importRows(rows, source){
+  rows = rows.filter(r => r && r.some(c => String(c ?? "").trim()));
+  if (rows.length < 2) { progRow("")("bad", "머리글 줄과 응답 줄이 있는 표를 넣어 주세요."); return; }
+  const headers = rows[0].map(x => String(x ?? ""));
+  let map = mapHeaders(headers);
+  const qCount = Object.keys(map).filter(k => /^q\d+$/.test(k)).length;
+  if (qCount < 5) {
+    const done = progRow("머리글이 설문지와 달라 AI로 맞추는 중…");
+    const m2 = await aiMapHeaders(headers);
+    if (m2) { map = {}; Object.entries(m2).forEach(([k, v]) => { if (Number.isInteger(+v)) map[k] = +v; }); done("ok", "머리글을 맞췄어요."); }
+    else { done("bad", "머리글을 알아보지 못했어요. 머리글에 문항 번호(1~10)를 붙여 주세요."); return; }
+  }
+  let n = 0; const added = [];
+  rows.slice(1).forEach(r => {
+    const raw = {}; Object.entries(map).forEach(([k, i]) => { if (!/^meta/.test(k)) raw[k] = r[i] ?? ""; });
+    const meta = Object.entries(map).filter(([k]) => /^meta/.test(k)).map(([, i]) => String(r[i] ?? "").trim()).filter(Boolean).join(" ");
+    const a = normalize(raw);
+    if (!a.q1 && !a.q3.length && !a.q10 && !a.q2) return;
+    const nick = String(raw.nick || "").trim() || meta || "";
+    added.push(addStudent(a, source, nick.slice(0, 24))); n++;
+  });
+  progRow("")(n ? "ok" : "bad", n ? `${source}에서 학생 ${n}명을 불러왔어요.` : "읽을 수 있는 응답 줄이 없어요.");
+  if (added.length) selId = added[added.length - 1].id;
+  renderList(); renderDetail();
+}
+function parseDelimited(text){
+  const delim = text.includes("\t") ? "\t" : ",";
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i+1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+    else if (ch === '"' && cell === "") q = true;
+    else if (ch === delim) { row.push(cell); cell = ""; }
+    else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i+1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += ch;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+$("#pasteLoad").onclick = () => { const t = $("#pasteBox").value; if (t.trim()) { importRows(parseDelimited(t), "붙여넣기"); $("#pasteBox").value = ""; } };
+$("#csvInput").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try {
+    if (/\.csv$/i.test(f.name)) { let t = await f.text(); t = t.replace(/^﻿/, ""); importRows(parseDelimited(t), "CSV"); }
+    else { const wb = XLSX.read(await f.arrayBuffer(), { type: "array" }); const ws = wb.Sheets[wb.SheetNames[0]]; importRows(XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: "" }), "엑셀"); }
+  } catch (err) { progRow("")("bad", "파일을 읽지 못했어요. CSV나 엑셀(xlsx) 파일인지 확인해 주세요."); }
+};
+function findValues(p){
+  if (!p) return null;
+  if (typeof p === "string") { try { return findValues(JSON.parse(p)); } catch (e) { return null; } }
+  if (Array.isArray(p.values)) return p.values;
+  if (p.valueRanges && p.valueRanges[0] && Array.isArray(p.valueRanges[0].values)) return p.valueRanges[0].values;
+  for (const v of Object.values(p)) if (v && typeof v === "object") { const r = findValues(v); if (r) return r; }
+  return null;
+}
+function findTitles(p){
+  try { if (typeof p === "string") p = JSON.parse(p); } catch (e) { return []; }
+  const out = []; (p && p.sheets || []).forEach(s => s && s.properties && s.properties.title && out.push(s.properties.title));
+  return out;
+}
+$("#sheetLoad").onclick = async () => {
+  const url = $("#sheetUrl").value.trim();
+  const id = (url.match(/\/d\/([a-zA-Z0-9-_]{20,})/) || [])[1] || (/^[a-zA-Z0-9-_]{25,}$/.test(url) ? url : "");
+  const gid = (url.match(/[#&?]gid=(\d+)/) || [])[1];
+  if (!id) { progRow("")("bad", "구글 시트 주소를 확인해 주세요. docs.google.com/spreadsheets/d/… 형태예요."); return; }
+  if (!mcp) { progRow("")("bad", "이 화면에서는 구글 시트에 연결할 수 없어요. 칸을 복사해 붙여 넣어 주세요."); return; }
+  const done = progRow("구글 시트 불러오는 중…"); $("#sheetLoad").disabled = true;
+  try {
+    let title = "";
+    try {
+      const meta = await mcp.callTool("Google Sheets", "get_spreadsheet", { spreadsheetId: id, fields: ["sheets.properties.title", "sheets.properties.sheetId"] });
+      let p = meta.payload; try { if (typeof p === "string") p = JSON.parse(p); } catch (e) {}
+      const sheets = (p && p.sheets) || [];
+      const hit = gid ? sheets.find(s => String(s.properties && s.properties.sheetId) === gid) : null;
+      title = (hit || sheets[0] || {}).properties?.title || "";
+    } catch (e) { if (e && (e.code === "server_not_connected" || e.code === "needs_reauth" || e.code === "not_in_manifest" || e.code === "approval_required")) throw e; }
+    const range = title ? `'${title.replace(/'/g, "''")}'!A1:Z1000` : "A1:Z1000";
+    const res = await mcp.callTool("Google Sheets", "get_values", { spreadsheetId: id, range }, { cache: false });
+    const values = findValues(res.payload);
+    if (!values) throw { code: "no_values" };
+    done("ok", `「${title || "시트"}」 ${Math.max(0, values.length - 1)}줄을 받았어요.`);
+    await importRows(values, "구글 시트");
+  } catch (e) {
+    const c = e && e.code;
+    const msg = c === "server_not_connected" ? "Google Sheets 커넥터가 없어요. claude.ai 설정 → 커넥터에서 Google Sheets를 추가해 주세요."
+      : c === "needs_reauth" ? "Google Sheets 연결이 만료됐어요. claude.ai 설정 → 커넥터에서 다시 연결해 주세요."
+      : c === "not_in_manifest" || c === "approval_required" ? "구글 시트 접근을 허용해야 불러올 수 있어요. 다시 누르고 허용을 선택해 주세요."
+      : c === "tool_error" ? "시트를 열 수 없어요. 내 계정으로 열 수 있는 시트인지 확인해 주세요."
+      : c === "no_values" ? "시트에서 값을 찾지 못했어요. 첫 번째 탭에 응답이 있는지 확인해 주세요."
+      : "구글 시트를 불러오지 못했어요. 잠시 뒤 다시 시도하거나 칸을 복사해 붙여 넣어 주세요.";
+    done("bad", msg);
+  } finally { $("#sheetLoad").disabled = false; }
+};
+$("#manualNew").onclick = () => { const s = addStudent(EMPTY(), "직접 입력", ""); selId = s.id; view = "answers"; renderList(); renderDetail(); };
+
+/* ---- 한글 파일(.hwp · .hwpx) ---- */
+async function inflateRaw(u8){
+  try { const r = XLSX.CFB.utils._inflateRaw(u8); if (r && r.length) return r instanceof Uint8Array ? r : new Uint8Array(r); } catch (e) {}
+  const ds = new DecompressionStream("deflate-raw");
+  const out = new Response(new Blob([u8]).stream().pipeThrough(ds));
+  return new Uint8Array(await out.arrayBuffer());
+}
+/* 한글 파일에서 글자 뽑기: .hwp(CFB, 압축 레코드) / .hwpx(zip 안의 XML) */
+async function hwpText(u8, CFB, inflate){
+  if (u8[0] === 0x50 && u8[1] === 0x4b) {
+    const z = CFB.read(u8, { type: "array" });
+    const secs = z.FileIndex.map((e, i) => [z.FullPaths[i], e]).filter(([p]) => /Contents\/section\d+\.xml$/i.test(p))
+      .sort((a, b) => +a[0].match(/(\d+)\.xml$/i)[1] - +b[0].match(/(\d+)\.xml$/i)[1]);
+    let out = "";
+    for (const [, e] of secs) {
+      let xml = new TextDecoder("utf-8").decode(e.content);
+      xml = xml.replace(/<\/hp:p>/g, "\n").replace(/<hp:lineBreak\/>/g, "\n").replace(/<hp:tab[^>]*\/>/g, "\t");
+      out += xml.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&") + "\n";
+    }
+    return out;
+  }
+  const c = CFB.read(u8, { type: "array" });
+  const hdr = CFB.find(c, "FileHeader");
+  if (!hdr) throw new Error("not hwp");
+  const compressed = (hdr.content[36] & 1) === 1;
+  const secs = c.FileIndex.map((e, i) => [c.FullPaths[i], e]).filter(([p]) => /BodyText\/Section\d+$/i.test(p))
+    .sort((a, b) => +a[0].match(/(\d+)$/)[1] - +b[0].match(/(\d+)$/)[1]);
+  const lines = [];
+  for (const [, e] of secs) {
+    let d = e.content instanceof Uint8Array ? e.content : new Uint8Array(e.content);
+    if (compressed) d = await inflate(d);
+    const dv = new DataView(d.buffer, d.byteOffset, d.byteLength);
+    let i = 0;
+    while (i + 4 <= d.length) {
+      const h = dv.getUint32(i, true); const tag = h & 0x3ff; let sz = h >>> 20; i += 4;
+      if (sz === 0xfff) { sz = dv.getUint32(i, true); i += 4; }
+      if (tag === 67) {
+        let r = "";
+        for (let j = i; j + 1 < i + sz; ) {
+          const ch = dv.getUint16(j, true);
+          if (ch < 32) {
+            if ([0,10,13,24,25,26,27,28,29,30,31].includes(ch)) { if (ch === 10 || ch === 13) r += "\n"; j += 2; }
+            else if (ch === 9) { r += "\t"; j += 16; }
+            else j += 16;
+          } else { r += String.fromCharCode(ch); j += 2; }
+        }
+        r = r.trim(); if (r) lines.push(r);
+      }
+      i += sz;
+    }
+  }
+  return lines.join("\n");
+}
+
+/* 설문 글자 → 응답. 문항 번호가 달라도 질문 문구로 맞춰요. */
+function parseSurveyText(text){
+  const lines = String(text).split(/\n/).map(x => x.trim()).filter(Boolean);
+  const keyOf = (q, prev) => {
+    if (/이유/.test(q) && (prev === "q5" || prev === "q6")) return prev + "r";
+    if (/희망\s*진로/.test(q)) return "q1";
+    if (/시간\s*가는|잘한다/.test(q)) return "q2";
+    if (/해\s*보고\s*싶은|끌리/.test(q)) return "q4";
+    if (/관심\s*있는\s*계열/.test(q)) return "q3";
+    if (/좋아하거나\s*잘하는\s*과목/.test(q)) return "q5";
+    if (/싫어하는\s*과목/.test(q)) return "q6";
+    if (/고교학점제/.test(q)) return "q7";
+    if (/공부\s*계획/.test(q)) return "q8";
+    if (/집중/.test(q)) return "q9";
+    if (/고민/.test(q)) return "q10";
+    return null;
+  };
+  const raw = {}; let name = "", grade = "", cur = null, prevQ = null, found = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const ln = lines[i];
+    if (/^(선정자\s*)?(성함|이름|성명)\s*[:：]?\s*$/.test(ln) && lines[i+1]) {
+      const parts = lines[i+1].split(/\s*[\/|,]\s*/);
+      name = (parts[0] || "").trim(); grade = (parts.slice(1).join(" ") || "").trim(); i++; cur = null; continue;
+    }
+    if (/소중한 의견|감사합니다\.?$/.test(ln) && found) { cur = null; continue; }
+    const m = ln.match(/^\d{1,2}\s*[.)]\s*(.+)$/);
+    if (m) {
+      const k = keyOf(m[1], prevQ);
+      if (k) { cur = k; found++; if (/^q(5|6)$/.test(k)) prevQ = k; else if (!/r$/.test(k)) prevQ = k; raw[k] = raw[k] || ""; continue; }
+    }
+    if (cur) raw[cur] = raw[cur] ? raw[cur] + "\n" + ln : ln;
+  }
+  if (found < 5) return null;
+  if (!grade) { const g = String(text).match(/중학교\s*[1-3]\s*학년/); if (g && name) grade = g[0]; }
+  return { name, grade, raw };
+}
+async function importBundle(f){
+  const done = progRow(f.name + " 불러오는 중…");
+  try {
+    let arr = JSON.parse(await f.text()); if (!Array.isArray(arr)) arr = arr && Array.isArray(arr.students) ? arr.students : [];
+    let n = 0, skip = 0;
+    for (const x of arr) {
+      if (!x || typeof x !== "object" || !x.answers || typeof x.answers !== "object") continue;
+      const id = /^[A-Za-z0-9_-]{1,60}$/.test(String(x.id || "")) ? String(x.id) : uid();
+      if (students.some(y => y.id === id)) { skip++; continue; }
+      const s = { id, createdAt: Number(x.createdAt) || Date.now(), source: String(x.source || "묶음 파일"), nick: String(x.nick || "").slice(0, 24),
+        grade: String(x.grade || "").slice(0, 20), booth: ["1","2","onsite"].includes(String(x.booth)) ? String(x.booth) : $("#boothSel").value,
+        answers: Object.assign(EMPTY(), x.answers), material: null, materialBy: "basic", memo: String(x.memo || ""), unclear: [],
+        coachNote: x.coachNote && typeof x.coachNote === "object" ? x.coachNote : null, coachBy: x.coachNote ? String(x.coachBy || "prepared") : "" };
+      students.push(s); persist(s); n++;
+    }
+    students = students.filter(s => !s.isSample || students.length === 1);
+    done(n ? "ok" : "bad", n ? `${f.name}: 학생 ${n}명을 불러왔어요` + (skip ? ` (이미 있는 ${skip}명은 건너뜀)` : "") : `${f.name}: 불러올 학생이 없어요` + (skip ? ` (이미 있는 ${skip}명)` : ""));
+    if (n) { const first = students.find(s => s.booth === "1") || students[0]; selId = first.id; view = "points"; }
+    renderList(); renderDetail();
+  } catch (e) { done("bad", f.name + ": 파일을 읽지 못했어요. 받은 파일을 그대로 올려 주세요."); }
+}
+async function handleHwp(files){
+  for (const f of files.filter(f => /\.json$/i.test(f.name))) await importBundle(f);
+  files = files.filter(f => /\.hwpx?$/i.test(f.name)); if (!files.length) return;
+  if (!window.XLSX || !XLSX.CFB) { progRow("")("bad", "한글 파일 도구를 불러오지 못했어요. 새로 고침 해 주세요."); return; }
+  const added = [];
+  for (const f of files) {
+    const done = progRow(f.name + " 읽는 중…");
+    try {
+      const text = await hwpText(new Uint8Array(await f.arrayBuffer()), XLSX.CFB, inflateRaw);
+      const p = parseSurveyText(text);
+      if (!p) { done("bad", f.name + ": 설문 문항을 찾지 못했어요."); continue; }
+      const s = addStudent(normalize(p.raw), "사전 접수(한글 파일)", p.name.slice(0, 20), { grade: p.grade.slice(0, 20) });
+      added.push(s); done("ok", f.name + " → " + (s.nick || "이름 없음") + " 추가됨");
+      selId = s.id; view = "points"; renderList(); renderDetail();
+    } catch (e) { done("bad", f.name + ": 파일을 열지 못했어요. 한글에서 다시 저장해 보거나 PDF로 올려 주세요."); }
+  }
+  for (const s of added) await maybeAutoNote(s);
+}
+$("#hwpInput").onchange = e => { handleHwp([...e.target.files]); e.target.value = ""; };
+wireDrop($("#dropHwp"), handleHwp);
+
+/* ================= 목록 (부스 폴더) ================= */
+const FOLDERS = [["1","1번 부스"],["2","2번 부스"],["onsite","현장 접수"],["etc","기타"]];
+const folderOf = s => s.isSample ? "sample" : (["1","2","onsite"].includes(s.booth) ? s.booth : "etc");
+const boothLabel = b => ({ "1":"1번 부스", "2":"2번 부스", "onsite":"현장 접수" })[b] || "기타";
+let openFolders = null;
+try { openFolders = JSON.parse(localStorage.getItem("ssum-open") || "null"); } catch (e) {}
+if (!openFolders) openFolders = { "1": true, "2": true, "onsite": true, "etc": true, "sample": true };
+function itemHTML(s){
+  const noteTag = s.coachNote ? `<span class="pill p-ai">상담 노트</span>` : `<span class="pill p-basic">노트 없음</span>`;
+  return `<button type="button" class="item" data-id="${esc(s.id)}" aria-current="${s.id === selId}">
+    <b>${esc(s.nick || "이름 없음")}</b>${noteTag}
+    <span class="meta">${s.grade ? `<span>${esc(s.grade)}</span>` : ""}${(s.answers.q3||[]).map(k => `<span class="pill p-ky">${esc(k)}</span>`).join("")}${s.booth === "onsite" ? `<span>${mdhm(s.createdAt)}</span>` : ""}</span></button>`;
+}
+function renderList(){
+  const box = $("#list");
+  $("#count").textContent = students.filter(s => !s.isSample).length + "명";
+  const groups = {}; students.forEach(s => (groups[folderOf(s)] = groups[folderOf(s)] || []).push(s));
+  Object.entries(groups).forEach(([k, arr]) => arr.sort(k === "onsite" || k === "etc" ? (x, y) => y.createdAt - x.createdAt : (x, y) => (x.nick || "").localeCompare(y.nick || "", "ko")));
+  const list = FOLDERS.filter(([k]) => k !== "etc" || (groups.etc || []).length).concat(groups.sample ? [["sample","예시"]] : []);
+  box.innerHTML = list.map(([k, label]) => {
+    const arr = groups[k] || [];
+    return `<details class="folder" data-f="${k}" ${openFolders[k] !== false ? "open" : ""}><summary>${label}<span class="cnt">${arr.length}명</span></summary>
+      ${arr.length ? arr.map(itemHTML).join("") : `<div class="empty">${k === "onsite" ? "현장 접수 학생의 설문지 사진을 올리면 여기에 생겨요." : "아직 학생이 없어요."}</div>`}</details>`;
+  }).join("");
+  box.querySelectorAll("details.folder").forEach(d => d.addEventListener("toggle", () => { openFolders[d.dataset.f] = d.open; try { localStorage.setItem("ssum-open", JSON.stringify(openFolders)); } catch (e) {} }));
+  box.querySelectorAll(".item").forEach(b => b.onclick = () => { selId = b.dataset.id; editing = false; view = "points"; renderList(); renderDetail(); if (innerWidth < 920) $("#detail").scrollIntoView({ behavior: "smooth" }); });
+}
+
+/* ================= 설명 자료 (기본 규칙) ================= */
+function inferKy(a){
+  const chosen = (a.q3||[]).filter(k => KY[k]);
+  if (chosen.length) return { list: chosen, inferred: false };
+  const score = {}; (a.q5||[]).forEach(s => (SUBJ2KY[s]||[]).forEach(k => score[k] = (score[k]||0) + 1));
+  return { list: Object.entries(score).sort((x,y) => y[1]-x[1]).slice(0,2).map(x => x[0]), inferred: true };
+}
+const DIST = { "스마트폰·SNS":"공부할 때는 휴대폰을 다른 방에 두고, 25분 집중 + 5분 휴식으로 짧게 끊어 집중해 봐요.",
+  "게임":"게임은 공부를 마친 뒤의 보상으로 순서를 바꾸고, 시간을 미리 정해 두세요.",
+  "피곤함·수면 부족":"잠드는 시간을 먼저 고정하고, 어려운 과목은 덜 피곤한 시간대에 해 봐요.",
+  "왜 공부해야 하는지 모르겠음":"관심 계열과 지금 배우는 과목을 연결해서 \"이 과목이 내 꿈 어디에 쓰일까?\"를 찾아봐요.",
+  "무엇부터 해야 할지 모르겠음":"가장 약한 과목의 기초 개념 1개를 1순위로 두고, 할 일은 하루 3개까지만 적어요.",
+  "공부 환경(소음 등)":"도서관·자습실처럼 공부만 하는 장소를 하나 정해 두세요." };
+const PLAN = {
+  "계획을 세우고 대부분 지킨다":["계획을 지키는 힘이 큰 강점이에요.","지금 계획에 \"고1 공통 과목 미리 보기\"를 한 칸 더해 봐요."],
+  "계획은 세우지만 잘 못 지킨다":["계획이 너무 크면 지키기 어려워요.","주간 목표 1개 + 하루 할 일 3개로 줄이고, 시간 대신 분량(문제 10개, 교과서 2쪽)으로 세워 봐요."],
+  "그날그날 정해서 한다":["매일 무엇을 할지 정하느라 시작이 늦어지기 쉬워요.","요일별로 과목을 정해 두는 \"고정 루틴\"부터 만들어 봐요."],
+  "따로 계획하지 않는다":["계획이 없으면 시험 직전에 몰리기 쉬워요.","오늘 배운 과목 1개를 10분 복습하는 것부터 시작해서 일주일 체크표를 채워 봐요."] };
+
+function basicMaterial(s){
+  const a = s.answers, ky = inferKy(a), name = s.nick || "";
+  const head = {
+    "정해졌다": `${name ? name + "의" : "나의"} 꿈, 이제 고등학교 설계도로 이어 볼 차례예요!`,
+    "2~3개 중에서 고민 중이다": "여러 꿈 사이에서 고민하는 건 그만큼 관심이 넓다는 뜻이에요.",
+    "아직 없다": "꿈이 아직 없어도 괜찮아요. 좋아하는 것에서부터 함께 찾아가요."
+  }[a.q1] || "오늘 상담에서 나만의 진로·학업 설계도를 함께 그려 봐요.";
+  const firstLine = (a.q2 || "").split(/\n|\.\s/)[0].replace(/^(좋아하는 것|잘하는 것)\s*:\s*/, "").trim();
+  const strengths = a.q2 ? `"${firstLine.slice(0, 60)}"라고 적어 준 걸 보면, 좋아하는 일에 푹 빠져드는 힘이 있어요. 이런 몰입 경험이 진로를 찾는 가장 좋은 단서예요.` : "좋아하는 활동과 잘하는 일을 상담 시간에 함께 찾아봐요.";
+  const fields = ky.list.map(k => {
+    const d = KY[k];
+    const like = (a.q5||[]).filter(x => d.need.includes(x));
+    return { name: k, why: ky.inferred ? `좋아하는 과목(${(a.q5||[]).join(", ")})과 가까운 계열이라 후보로 골라 봤어요.` : (like.length ? `직접 고른 관심 계열이에요. 좋아하는 ${like.join("·")} 과목과도 잘 이어져요.` : "직접 고른 관심 계열이에요."),
+      majors: d.majors.slice(0,4), jobs: d.jobs.slice(0,4), general: d.g.slice(0,3), career: d.c.slice(0,3), fusion: d.f.slice(0,2), tryNow: d.act };
+  });
+  const talk = [];
+  ky.list.forEach(k => {
+    const d = KY[k], hate = (a.q6||[]).filter(x => d.need.includes(x));
+    if (hate.length) talk.push(`${k} 계열에서는 ${hate.join("·")}도 중요한 과목이에요. 싫은 이유가 "기초가 부족해서"라면 중3 겨울방학에 핵심 개념만 다시 정리해 두면 고1이 훨씬 편해져요.`);
+  });
+  if (a.q5r) talk.unshift(`좋아하는 과목을 고른 이유("${a.q5r.slice(0,50)}")는 나에게 맞는 공부 방식에 대한 힌트예요.`);
+  const credit = a.q7 === "잘 알고 있다" ? [CREDIT_FACTS[3], "이미 잘 알고 있으니, 희망 고등학교의 교육과정 편성표(학교알리미)에서 내 관심 과목이 열리는지 확인해 봐요."] : CREDIT_FACTS.slice();
+  const plan = PLAN[a.q8] || ["공부 계획을 함께 점검해 봐요.", "하루 할 일 3개를 적고 체크하는 것부터 시작해요."];
+  const tips = [plan[1]].concat((a.q9||[]).map(x => DIST[x]).filter(Boolean)).slice(0,3);
+  const q10 = a.q10 || "";
+  let adv = "고민을 말로 꺼낸 것만으로도 한 걸음 나아간 거예요. 오늘 상담에서 하나씩 정리해 봐요.";
+  if (/부모|엄마|아빠|보호자|가족/.test(q10)) adv = "보호자와 생각이 다를 때는 \"내가 이 진로를 원하는 이유 3가지\"를 정리해서 차분히 이야기해 보세요. 고1 공통 과목을 배우며 흥미를 확인하고 정해도 늦지 않아요.";
+  else if (/둘 다|여러|바뀌|많아|고르/.test(q10)) adv = "관심이 여러 곳이면 두 진로의 공통점부터 찾아봐요. 공통으로 필요한 과목과 역량을 먼저 키우면 어느 쪽을 골라도 도움이 돼요.";
+  else if (/성적|점수|못해|등급/.test(q10)) adv = "진로는 성적만으로 정하지 않아요. 흥미·적성·가치를 함께 보고, 지금부터 바꿀 수 있는 공부 습관 하나를 정해 봐요.";
+  else if (/없|모르겠/.test(q10)) adv = "아직 모르겠다는 건 탐색할 시간이 있다는 뜻이에요. 진로심리검사(커리어넷)로 나의 흥미 유형부터 알아봐요.";
+  else if (/고등학교|고교|특목|자사|특성화/.test(q10)) adv = "학교 유형마다 교육과정과 개설 과목이 달라요. 학교알리미에서 희망 고교의 교육과정 편성표를 확인해 봐요.";
+  const action = a.q8 && a.q8 !== OPTS.q8[0] ? "이번 주에 하루 할 일 3개를 적고, 했는지 체크해 보기" : (fields[0] ? fields[0].tryNow : "커리어넷 진로심리검사 해 보기");
+  const zones = [];
+  if (a.q1 === "아직 없다" || !ky.list.length || ky.inferred) zones.push(ZONES.tree, ZONES.test);
+  if (a.q7 && a.q7 !== "잘 알고 있다") zones.push(ZONES.credit);
+  if ((a.q5||[]).length || (a.q6||[]).length) zones.push(ZONES.subject);
+  if (ky.list.length && !ky.inferred) zones.push(ZONES.tree);
+  return { headline: head, strengths, fields, subjectTalk: talk.join(" "), credit, study: { diagnosis: plan[0], tips },
+    worry: { reflect: q10 ? `"${q10.slice(0, 80)}${q10.length > 80 ? "…" : ""}"` : "", advice: adv }, action, zones: [...new Set(zones)].slice(0, 3),
+    questions: ["그 활동을 할 때 가장 즐거운 순간은 언제야?", "그 일을 하는 사람을 실제로 본 적 있어? 어떤 모습이 끌렸어?", "이 고민이 풀리면 지금과 뭐가 달라질 것 같아?"] };
+}
+
+/* ================= 설명 자료 (AI 맞춤) ================= */
+async function aiMaterial(s, btn){
+  if (!sample) return;
+  const a = s.answers, ky = inferKy(a);
+  const kb = {}; (ky.list.length ? ky.list : ["인문","사회","자연","공학","의약","교육","예체능"]).forEach(k => kb[k] = KY[k]);
+  const prompt = `당신은 부산 고교학점제 박람회 「내 꿈 썸타는 중 · 진로 전문가 상담실」의 진로 상담 교사입니다.
+중학교 3학년 학생의 사전 설문 응답을 읽고, 상담 때 학생에게 보여 주며 설명할 "나의 진로·학업 설계 리포트"를 만들어 주세요.
+
+원칙
+- 학생에게 직접 말하듯 다정하고 쉬운 존댓말(~해요)로 씁니다. 중3이 이해할 수 있게, 한 항목은 1~3문장.
+- 학생이 쓴 표현을 1~2곳 인용해 "내 이야기"로 느끼게 합니다. 응답에 없는 사실(성적, 가정사 등)은 지어내지 않습니다.
+- 학과·직업·과목은 아래 [계열 자료]에 있는 것 중에서만 고릅니다(과목명은 글자 그대로). 관심 계열이 없거나 '아직 모르겠다'면 좋아하는 과목과 2번 답을 근거로 후보 계열 1~2개를 제안하고 "후보"라고 밝힙니다.
+- 고교학점제 설명은 [고교학점제 사실]만 사용하고, 학생의 이해 수준(7번 답)에 맞춰 2~3개 문장으로.
+- 둘러볼 곳은 [박람회 존] 중에서 1~3개.
+
+[학생 응답]
+${JSON.stringify(Object.assign({ 이름: s.nick || "" }, a))}
+[계열 자료]
+${JSON.stringify(kb)}
+[고교학점제 사실]
+${JSON.stringify(CREDIT_FACTS)}
+[박람회 존]
+${JSON.stringify(Object.values(ZONES))}
+
+다음 JSON 객체 하나로만 답하세요.
+{"headline":"학생을 응원하는 한 줄(30자 내외)","strengths":"2번 답에서 보이는 강점","fields":[{"name":"계열명","why":"이 계열을 추천·연결하는 이유(학생 답 근거)","majors":["학과 3~4개"],"jobs":["직업 3~4개"],"general":["일반 선택 과목 2~3개"],"career":["진로 선택 과목 2~3개"],"fusion":["융합 선택 과목 1~2개"],"tryNow":"중3 겨울방학에 해 볼 탐색 활동 1가지"}],"subjectTalk":"좋아하는·싫어하는 과목(5·6번)과 계열을 연결한 설명","credit":["고교학점제 설명 문장 2~3개"],"study":{"diagnosis":"8·9번에서 보이는 공부 습관 진단 1문장","tips":["바로 해 볼 공부 방법 2~3개"]},"worry":{"reflect":"10번 고민 공감 1문장","advice":"고민에 대한 조언 2문장 이내"},"action":"이번 주 실천 1가지(구체적으로)","zones":["둘러볼 존"],"questions":["상담 중 교사가 학생에게 던질 열린 질문 3개"]}`;
+  const old = btn.textContent; btn.disabled = true; btn.textContent = "AI가 만드는 중… (30초~1분)";
+  try {
+    const r = await sample.json(prompt, { modelTier: "default", cache: false });
+    if (!r || !r.headline || !Array.isArray(r.fields)) throw { code: "invalid_json" };
+    r.fields = r.fields.slice(0, 2).map(f => ({ name: String(f.name||""), why: String(f.why||""), majors: asList(f.majors).slice(0,4), jobs: asList(f.jobs).slice(0,4), general: asList(f.general).slice(0,3), career: asList(f.career).slice(0,3), fusion: asList(f.fusion).slice(0,2), tryNow: String(f.tryNow||"") }));
+    r.credit = asList(r.credit).slice(0, 4); r.study = r.study || {}; r.study.tips = asList(r.study.tips).slice(0, 3); r.worry = r.worry || {};
+    r.zones = asList(r.zones).slice(0, 3); r.questions = asList(r.questions).slice(0, 4);
+    s.material = r; s.materialBy = "ai"; delete s.customHtml; persist(s); renderList(); renderDetail();
+  } catch (e) {
+    const msg = { not_granted: "AI 사용을 허용해야 맞춤 설명을 만들 수 있어요.", rate_limited: "요청이 많아요. 잠시 뒤 다시 눌러 주세요.", invalid_json: "결과를 정리하지 못했어요. 한 번 더 눌러 주세요." }[e && e.code] || "만들지 못했어요. 잠시 뒤 다시 눌러 주세요.";
+    btn.disabled = false; btn.textContent = old;
+    const n = document.createElement("span"); n.className = "small"; n.style.color = "var(--pink)"; n.textContent = msg; btn.after(n); setTimeout(() => n.remove(), 6000);
+  }
+}
+
+/* ================= 상세 화면 ================= */
+function sheetHTML(s){
+  if (s.customHtml) return s.customHtml;
+  const m = s.material || basicMaterial(s);
+  const li = arr => (arr || []).filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("");
+  return `
+  <div class="sh-top"><div><div class="kick">내 꿈 썸타는 중 · 나의 진로·학업 설계 리포트</div><h3>${esc(s.nick || "오늘의 썸린이")}의 썸 일기</h3></div><div class="small">${new Date().toLocaleDateString("ko-KR")}</div></div>
+  <div class="headline">${esc(m.headline)}</div>
+  <div class="sec"><h4>나의 강점</h4><p>${esc(m.strengths)}</p></div>
+  <div class="sec"><h4>관심 계열과 고등학교 과목 로드맵</h4>
+    ${(m.fields || []).length ? m.fields.map(f => `<div class="ky"><h5>${esc(f.name)} 계열</h5><p style="margin:4px 0">${esc(f.why)}</p>
+      <p style="margin:4px 0;font-size:14px"><b>관련 학과</b> ${esc((f.majors||[]).join(", "))} · <b>관련 직업</b> ${esc((f.jobs||[]).join(", "))}</p>
+      <div class="road"><div><b>일반 선택</b>${esc((f.general||[]).join(", "))}</div><div><b>진로 선택</b>${esc((f.career||[]).join(", "))}</div><div><b>융합 선택</b>${esc((f.fusion||[]).join(", "))}</div></div>
+      ${f.tryNow ? `<p style="margin:8px 0 0;font-size:14px"><b>지금 해 볼 탐색</b> ${esc(f.tryNow)}</p>` : ""}</div>`).join("") : `<p>관심 계열을 상담에서 함께 찾아봐요. 「진로 잇(it)다」 나무에서 끌리는 열매를 골라 보세요.</p>`}
+  </div>
+  ${m.subjectTalk ? `<div class="sec"><h4>나의 과목 이야기</h4><p>${esc(m.subjectTalk)}</p></div>` : ""}
+  <div class="sec"><h4>고교학점제 한눈에</h4><ul>${li(m.credit)}</ul></div>
+  <div class="sec"><h4>나에게 맞는 공부 방법</h4><p>${esc(m.study && m.study.diagnosis)}</p><ul>${li(m.study && m.study.tips)}</ul></div>
+  ${(m.worry && (m.worry.reflect || m.worry.advice)) ? `<div class="sec"><h4>나의 고민에 대한 답</h4>${m.worry.reflect ? `<p style="color:var(--ink2)">${esc(m.worry.reflect)}</p>` : ""}<p>${esc(m.worry.advice)}</p></div>` : ""}
+  <div class="act"><h4>이번 주 실천 1가지</h4><p>${esc(m.action)}</p></div>
+  ${(m.zones||[]).length ? `<div class="sec"><h4>박람회에서 더 둘러볼 곳</h4><ul>${li(m.zones)}</ul></div>` : ""}
+  <p class="foot">학교마다 개설 과목이 달라요. 희망 고등학교의 교육과정 편성표는 학교알리미(www.schoolinfo.go.kr)에서 확인할 수 있어요. 상담 후에도 우리 학교 진로전담교사 · 부산진로진학지원센터 · 커리어넷과 함께 이어 가요!</p>`;
+}
+
+function pointsHTML(s){
+  const a = s.answers, ky = inferKy(a), m = s.material || {};
+  const q = t => t ? `<span class="quote">"${esc(t)}"</span>` : `<span class="small">(응답 없음)</span>`;
+  const P = [];
+  const st = { "정해졌다":"정해진 진로를 고교 과목·활동으로 구체화하세요. 그 진로를 고른 이유(흥미·적성·가치)를 말로 확인하면, 바뀌더라도 다시 쓸 수 있는 기준이 돼요.",
+    "2~3개 중에서 고민 중이다":"후보들의 공통점(좋아하는 활동, 필요한 과목)을 찾아 주세요. 고1 공통 과목을 배우며 확인한 뒤 2학년 선택 과목을 고르면 된다고 안내합니다.",
+    "아직 없다":"\"없는 게 정상\"이라는 말로 시작하세요. 2번 답에서 출발해 계열 후보를 함께 떠올리고, 커리어넷 진로심리검사를 권합니다." }[a.q1];
+  if (st) P.push(["lav", "진로 상태 · " + a.q1, `<p>${st}</p>`]);
+  ky.list.forEach(k => {
+    const d = KY[k], like = (a.q5||[]).filter(x => d.need.includes(x)), hate = (a.q6||[]).filter(x => d.need.includes(x));
+    let t = ""; if (like.length) t += `<p>✔ 좋아하는 <b>${esc(like.join("·"))}</b>이(가) ${k} 계열과 이어져요. 이 연결을 학생에게 짚어 주세요.</p>`;
+    if (hate.length) t += `<p>⚠ 싫어하는 <b>${esc(hate.join("·"))}</b>은(는) ${k} 계열의 핵심 과목이에요. 싫은 이유(6번)가 흥미 문제인지 기초 부족인지 확인하세요.</p>`;
+    if (!t) t = `<p>좋아하는 과목과 ${k} 계열의 핵심 과목이 겹치지 않아요. 이 계열에 끌린 계기를 물어보세요.</p>`;
+    P.push(["", (ky.inferred ? "후보 계열 · " : "관심 계열 · ") + k, t]);
+  });
+  if (a.q7 && a.q7 !== "잘 알고 있다") P.push(["mint", "고교학점제 · " + a.q7, `<p>학생 자료의 「고교학점제 한눈에」를 함께 읽고, 고교학점제 이해존을 안내하세요.</p>`]);
+  const tips = []; const q10 = a.q10 || "";
+  if (/부모|엄마|아빠|보호자|가족/.test(q10)) tips.push("보호자와 생각이 다른 고민이에요. 학생의 생각을 먼저 충분히 들어 주세요.");
+  if (/성적|점수|못해|등급/.test(q10)) tips.push("성적 걱정이 있어요. 진로는 흥미·적성·가치를 함께 본다는 점을 전하세요.");
+  if (/둘 다|여러|바뀌|많아|고르/.test(q10)) tips.push("관심이 여러 곳이에요. 진로가 바뀌어도 괜찮다는 점부터 전하세요.");
+  if (tips.length) P.push(["sun", "10번 고민에서 읽히는 신호", `<ul>${tips.map(t => `<li>${t}</li>`).join("")}</ul>`]);
+  const qs = (m.questions || []).map(x => `<li>${esc(x)}</li>`).join("");
+  return `
+  ${(s.unclear||[]).length ? `<div class="note sun">AI가 읽기 어려웠던 부분: ${esc(s.unclear.join(" / "))} → 「응답 확인·수정」 탭에서 확인해 주세요.</div>` : ""}
+  ${coachNoteHTML(s)}
+  <details class="more" ${s.coachNote ? "" : "open"}><summary>자동 분석 · 15분 상담 흐름</summary>
+  ${P.map(([c,t,b]) => `<div class="pt ${c}"><b>${esc(t)}</b>${b}</div>`).join("")}
+  <h3 style="font-size:20px;margin-top:18px">15분 상담 흐름</h3>
+  <div class="flow">
+    <div class="st"><div class="t">2분<small>마음 열기</small></div><div><p>10번 고민을 학생의 말 그대로 되짚으며 시작하세요.</p>${q(a.q10)}</div></div>
+    <div class="st"><div class="t">4분<small>나를 알기</small></div><div><p>2번 답으로 흥미·강점을 확인하고, 학생 자료의 「나의 강점」을 함께 읽어요.</p>${q(a.q2)}</div></div>
+    <div class="st"><div class="t">6분<small>계열·과목</small></div><div><p>4번 답과 「과목 로드맵」을 연결해 과목 2~3개만 짚어 주세요.</p>${q(a.q4)}</div></div>
+    <div class="st"><div class="t">2분<small>공부 방향</small></div><div><p>「나에게 맞는 공부 방법」에서 하나만 골라 실천으로 정하세요.</p></div></div>
+    <div class="st"><div class="t">1분<small>정리</small></div><div><p>「이번 주 실천 1가지」를 함께 읽고, 자료를 이미지로 저장해 주거나 학생이 사진을 찍게 하세요.</p></div></div>
+  </div>
+  ${qs ? `<div class="pt lav"><b>학생에게 던질 질문</b><ul>${qs}</ul></div>` : ""}
+  </details>
+  <label class="f" for="memo">교사 메모 (학생 자료에는 나오지 않아요)</label>
+  <textarea id="memo" maxlength="600">${esc(s.memo || "")}</textarea>`;
+}
+
+function coachNoteHTML(s){
+  const n = s.coachNote;
+  const tools = `<div class="actions" style="margin-bottom:8px">
+      ${sample ? `<button type="button" class="btn sm" id="noteAi">${n ? "AI로 상담 노트 다시 만들기" : "AI 상담 노트 만들기"}</button>` : ""}
+      ${n ? `<button type="button" class="btn plum sm" id="notePng">상담 노트 이미지로 저장</button>` : ""}
+      <span class="small" id="noteMsg" role="status"></span></div>`;
+  if (!n) return tools + `<div class="note pink">아직 이 학생의 상담 노트가 없어요. ${sample ? "「AI 상담 노트 만들기」를 누르면 응답을 바탕으로 30초~1분 안에 만들어져요." : "아래 자동 분석을 참고해 주세요."}</div>`;
+  const li = arr => (arr || []).filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("");
+  const r = n.roadmap || {};
+  return tools + `<article class="cn" id="noteCard">
+    <div class="cn-top"><div><div class="kick">내 꿈 썸타는 중 · 상담 포인트 (교사용) · ${esc(boothLabel(s.booth))}</div><h3>${esc(s.nick || "이름 없음")}${s.grade ? ` <span class="small" style="font-family:var(--body)">${esc(s.grade)}</span>` : ""}</h3></div>
+      <span class="pill ${s.coachBy === "ai" ? "p-ai" : "p-b1"}">${s.coachBy === "ai" ? "AI 상담 노트" : "준비된 상담 노트"}</span></div>
+    <div class="cn-sum">${esc(n.summary)}</div>
+    ${(n.keywords||[]).length ? `<div class="kw">${n.keywords.map(k => `<span>${esc(k)}</span>`).join("")}</div>` : ""}
+    <div><h4>핵심 상담 포인트</h4><div class="cn-pts">${(n.points||[]).map(p => `<div class="cn-pt"><b>${esc(p.t)}</b><p>${esc(p.b)}</p></div>`).join("")}</div></div>
+    ${(n.questions||[]).length ? `<div><h4>이렇게 물어보세요</h4><ul>${li(n.questions)}</ul></div>` : ""}
+    ${(r.g||[]).length + (r.c||[]).length + (r.f||[]).length ? `<div><h4>고교 과목 로드맵 제안</h4><div class="road"><div><b>일반 선택</b>${esc((r.g||[]).join(", "))}</div><div><b>진로 선택</b>${esc((r.c||[]).join(", "))}</div><div><b>융합 선택</b>${esc((r.f||[]).join(", "))}</div></div></div>` : ""}
+    ${(n.study||[]).length ? `<div><h4>공부 방법 처방</h4><ul>${li(n.study)}</ul></div>` : ""}
+    ${n.caution ? `<div class="cn-warn"><b>상담할 때 주의할 점</b><br>${esc(n.caution)}</div>` : ""}
+    ${n.action ? `<div class="cn-act"><h4>함께 정할 실천 과제</h4><p>${esc(n.action)}</p></div>` : ""}
+    ${(n.zones||[]).length ? `<div><h4>연계 안내할 곳</h4><ul>${li(n.zones)}</ul></div>` : ""}
+    <p class="foot" style="margin:0">학교마다 개설 과목이 달라요. 과목은 희망 고교의 교육과정 편성표(학교알리미)로 함께 확인해 주세요.</p>
+  </article>`;
+}
+
+/* ================= AI 상담 노트 ================= */
+const PE_FACT = "고등학교 체육·예술 과목은 석차 등급 없이 A·B·C 성취도로만 평가한다.";
+async function aiCoachNote(s){
+  if (!sample) return false;
+  const a = s.answers, ky = inferKy(a);
+  const kb = {}; (ky.list.length ? ky.list : Object.keys(KY)).forEach(k => kb[k] = { 학과: KY[k].majors, 직업: KY[k].jobs, 일반선택: KY[k].g, 진로선택: KY[k].c, 융합선택: KY[k].f });
+  const prompt = `당신은 부산 고교학점제 박람회 「내 꿈 썸타는 중 · 진로 전문가 상담실」의 경험 많은 진로 상담 교사입니다.
+아래 학생의 사전 설문 응답을 읽고, 상담하는 '교사'가 볼 "상담 포인트(교사용) 노트"를 만들어 주세요. 학생에게 보여 주는 글이 아니라 교사용 메모입니다.
+
+원칙
+- 학생의 실제 답을 근거로 씁니다. 응답끼리 어긋나는 곳(예: 진로가 '정해졌다'인데 고민은 '모르겠다', 관심 계열과 희망 직업의 계열 불일치, 싫어하는 과목이 희망 진로의 핵심 과목)을 찾아 짚어 주세요.
+- 응답에 없는 사실(성적, 가정 형편, 질병 등)은 지어내지 않습니다. 확실하지 않은 입시·자격 정보는 "확인 필요"라고 씁니다.
+- 학년을 고려합니다(중1·중2면 탐색 위주, 중3이면 고교 진학·과목 선택 위주).
+- 과목은 아래 [계열 자료]의 과목명 중에서만 고릅니다(글자 그대로). 연계 안내할 곳은 [박람회 존]에서 1~3개.
+- 민감할 수 있는 부분(보호자와의 갈등, 자신감 저하, 과거 경험 등)은 caution에 조심스럽게 적습니다.
+- 문장은 간결한 교사용 존댓말. points의 b는 2~3문장.
+
+[학생] 이름: ${s.nick || "미기재"} / 학년: ${s.grade || "미기재"}
+[응답] ${JSON.stringify(a)}
+[계열 자료] ${JSON.stringify(kb)}
+[고교학점제 사실] ${JSON.stringify(CREDIT_FACTS.concat([PE_FACT]))}
+[박람회 존] ${JSON.stringify(Object.values(ZONES))}
+
+다음 JSON 객체 하나로만 답하세요.
+{"summary":"학생을 한 문장으로 요약(60자 내외)","keywords":["핵심어 3~4개"],"points":[{"t":"포인트 제목","b":"설명 2~3문장"}],"questions":["학생에게 던질 열린 질문 3개"],"roadmap":{"g":["일반 선택 2~4개"],"c":["진로 선택 2~4개"],"f":["융합 선택 1~2개"]},"study":["공부 방법 처방 2개"],"caution":"상담할 때 주의할 점(없으면 빈 문자열)","action":"함께 정할 실천 과제 1가지(구체적으로)","zones":["연계 안내할 곳"]}
+points는 3~4개.`;
+  const r = await sample.json(prompt, { modelTier: "default", cache: false });
+  if (!r || !r.summary || !Array.isArray(r.points)) throw { code: "invalid_json" };
+  const L = v => asList(v).map(String);
+  s.coachNote = { summary: String(r.summary), keywords: L(r.keywords).slice(0, 5),
+    points: r.points.slice(0, 5).map(p => ({ t: String(p.t || ""), b: String(p.b || "") })),
+    questions: L(r.questions).slice(0, 4), roadmap: { g: L(r.roadmap && r.roadmap.g).slice(0, 4), c: L(r.roadmap && r.roadmap.c).slice(0, 4), f: L(r.roadmap && r.roadmap.f).slice(0, 2) },
+    study: L(r.study).slice(0, 3), caution: String(r.caution || ""), action: String(r.action || ""), zones: L(r.zones).slice(0, 3) };
+  s.coachBy = "ai"; persist(s); return true;
+}
+const AI_ERR = { not_granted: "AI 사용을 허용해야 상담 노트를 만들 수 있어요.", rate_limited: "요청이 많아요. 잠시 뒤 다시 눌러 주세요.", invalid_json: "결과를 정리하지 못했어요. 한 번 더 눌러 주세요." };
+async function maybeAutoNote(s){
+  if (!sample || !$("#autoNote").checked || s.coachNote) return;
+  const done = progRow((s.nick || "학생") + " 상담 노트 만드는 중…");
+  try { await aiCoachNote(s); done("ok", (s.nick || "학생") + " 상담 노트 완성"); }
+  catch (e) { done("bad", (s.nick || "학생") + ": " + (AI_ERR[e && e.code] || "상담 노트를 만들지 못했어요. 학생 화면에서 다시 눌러 주세요.")); }
+  renderList(); if (selId === s.id) renderDetail();
+}
+
+function answersHTML(s){
+  const a = s.answers;
+  return `<div class="qgrid">
+    <div><label class="f" for="nickIn" style="margin-top:0">이름 또는 별명</label><input type="text" id="nickIn" maxlength="24" value="${esc(s.nick)}"></div>
+    ${QS.map(([k, label, type], i) => {
+      let body = "";
+      if (type === "text") body = `<textarea data-k="${k}" aria-label="${i+1}번 답">${esc(a[k])}</textarea>`;
+      else {
+        const opts = OPTS[k], multi = type === "check";
+        body = `<div class="chips">${opts.map((o, j) => `<label class="chip"><input type="${multi ? "checkbox" : "radio"}" name="${k}" data-k="${k}" value="${esc(o)}" id="${k}_${j}" ${(multi ? (a[k]||[]).includes(o) : a[k] === o) ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div>`;
+        if (k === "q5" || k === "q6") body += `<textarea data-k="${k}r" aria-label="${i+1}번 이유" placeholder="이유">${esc(a[k + "r"])}</textarea>`;
+      }
+      return `<div class="q"><div class="ql"><span class="qn">${i+1}</span><span>${esc(label)}</span></div>${body}</div>`;
+    }).join("")}
+    <div class="actions"><button type="button" class="btn" id="applyAns">수정 반영하고 설명 자료 다시 만들기</button><span class="small" id="ansMsg" role="status"></span></div>
+  </div>`;
+}
+
+function renderDetail(){
+  const box = $("#detail"), s = students.find(x => x.id === selId);
+  if (!s) { box.innerHTML = `<div class="empty"><h2>설문지를 넣어 주세요</h2><p>왼쪽에서 사진·PDF·구글 시트로 넣거나 직접 입력하면, 학생에게 설명할 자료가 여기에 만들어져요.</p></div>`; return; }
+  const tabs = [["points","상담 포인트 (교사용)"],["sheet","학생 설명 자료"],["answers","응답 확인·수정"]];
+  box.innerHTML = `
+    <div class="dhead">
+      <div><h2>${esc(s.nick || "이름 없음")}</h2><div class="small">${s.grade ? esc(s.grade) + " · " : ""}${esc(s.source)} · ${mdhm(s.createdAt)} ${s.isSample ? "· 예시라 저장되지 않아요" : ""}</div></div>
+      <div class="actions">
+        ${sample ? `<button type="button" class="btn sm" id="aiBtn">${s.materialBy === "ai" ? "AI로 다시 만들기" : "AI 맞춤 설명 만들기"}</button>` : ""}
+        ${s.isSample ? "" : `<label class="small" for="moveSel">폴더</label><select id="moveSel" style="width:auto;padding:4px 8px">${FOLDERS.slice(0,3).map(([k,l]) => `<option value="${k}" ${s.booth === k ? "selected" : ""}>${l}</option>`).join("")}</select>`}
+        <span id="delArea" class="confirm">${s.isSample ? "" : `<button type="button" class="btn ghost sm" id="delBtn">삭제</button>`}</span>
+      </div>
+    </div>
+    <div class="dtabs" role="tablist">${tabs.map(([k,t]) => `<button type="button" role="tab" data-v="${k}" aria-selected="${view === k}">${t}</button>`).join("")}</div>
+    <div id="pane"></div>`;
+  box.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { view = b.dataset.v; editing = false; renderDetail(); });
+  if ($("#aiBtn")) $("#aiBtn").onclick = e => aiMaterial(s, e.currentTarget);
+  if ($("#moveSel")) $("#moveSel").onchange = e => { s.booth = e.target.value; persist(s); renderList(); };
+  const del = $("#delBtn");
+  if (del) del.onclick = () => {
+    $("#delArea").innerHTML = `<span>지울까요?</span><button type="button" class="btn sm" id="delYes">삭제</button><button type="button" class="btn ghost sm" id="delNo">취소</button>`;
+    $("#delNo").onclick = renderDetail; $("#delYes").onclick = () => removeStudent(s);
+  };
+  const pane = $("#pane");
+  if (view === "sheet") {
+    pane.innerHTML = `<div class="actions" style="margin-bottom:10px">
+        <span class="pill ${s.materialBy === "ai" ? "p-ai" : "p-basic"}">${s.materialBy === "ai" ? "AI 맞춤 설명" : "기본 설명 (응답 규칙으로 바로 만든 자료)"}</span>
+        <button type="button" class="btn ghost sm" id="editBtn">${editing ? "고치기 끝내기" : "글 직접 고치기"}</button>
+        ${s.customHtml ? `<button type="button" class="btn ghost sm" id="resetBtn">고친 내용 되돌리기</button>` : ""}
+        <button type="button" class="btn plum sm" id="pngBtn">이미지로 저장</button>
+        <span class="small" id="sheetMsg" role="status"></span></div>
+      <article class="sheet" id="sheet" ${editing ? 'contenteditable="true"' : ""}>${sheetHTML(s)}</article>`;
+    $("#editBtn").onclick = () => {
+      if (editing) { s.customHtml = $("#sheet").innerHTML; persist(s); }
+      editing = !editing; renderDetail();
+    };
+    if ($("#resetBtn")) $("#resetBtn").onclick = () => { delete s.customHtml; editing = false; persist(s); renderDetail(); };
+    $("#pngBtn").onclick = () => savePng(s, "#sheet", "#sheetMsg", "썸일기");
+  } else if (view === "points") {
+    pane.innerHTML = pointsHTML(s);
+    $("#memo").oninput = e => { s.memo = e.target.value; persist(s); };
+    if ($("#noteAi")) $("#noteAi").onclick = async e => {
+      const b = e.currentTarget, old = b.textContent; b.disabled = true; b.textContent = "AI가 만드는 중… (30초~1분)";
+      try { await aiCoachNote(s); renderList(); renderDetail(); }
+      catch (err) { b.disabled = false; b.textContent = old; $("#noteMsg").textContent = AI_ERR[err && err.code] || "만들지 못했어요. 잠시 뒤 다시 눌러 주세요."; }
+    };
+    if ($("#notePng")) $("#notePng").onclick = () => savePng(s, "#noteCard", "#noteMsg", "상담노트");
+  } else {
+    pane.innerHTML = answersHTML(s);
+    pane.querySelectorAll('input[name="q3"],input[name="q9"]').forEach(i => i.addEventListener("change", () => {
+      const boxes = [...pane.querySelectorAll(`input[name="${i.name}"]`)], on = boxes.filter(b => b.checked);
+      if (on.length > 2) i.checked = false;
+    }));
+    $("#applyAns").onclick = () => {
+      const a = EMPTY();
+      QS.forEach(([k,, type]) => {
+        if (type === "text") a[k] = pane.querySelector(`textarea[data-k="${k}"]`).value.trim();
+        else if (type === "radio") a[k] = (pane.querySelector(`input[name="${k}"]:checked`) || {}).value || "";
+        else a[k] = [...pane.querySelectorAll(`input[name="${k}"]:checked`)].map(x => x.value);
+      });
+      a.q5r = pane.querySelector('textarea[data-k="q5r"]').value.trim(); a.q6r = pane.querySelector('textarea[data-k="q6r"]').value.trim();
+      s.answers = a; s.nick = $("#nickIn").value.trim(); s.unclear = [];
+      s.material = basicMaterial(s); s.materialBy = "basic"; delete s.customHtml; persist(s);
+      renderList(); view = "sheet"; renderDetail();
+    };
+  }
+}
+
+async function savePng(s, elSel, msgSel, prefix){
+  const msg = $(msgSel), el = $(elSel);
+  if (!window.html2canvas) { msg.textContent = "이미지 도구를 불러오지 못했어요. 화면을 캡처해 주세요."; return; }
+
+  msg.textContent = "이미지 만드는 중…";
+  try {
+    const bg = getComputedStyle(document.body).backgroundColor;
+    const canvas = await html2canvas(el, { scale: 2, backgroundColor: bg, useCORS: true });
+    const blob = await new Promise(r => canvas.toBlob(r, "image/png"));
+    const fname = `${prefix}_${(s.nick || "학생").replace(/[\\/:*?"<>|]/g, "")}.png`;
+    if (downloads) await downloads.save({ filename: fname, data: blob });
+    else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); }
+    msg.textContent = "저장했어요.";
+  } catch (e) {
+    msg.textContent = e && e.code === "declined" ? "저장을 취소했어요." : "저장하지 못했어요. 화면을 캡처해 주세요.";
+  }
+}
+})();
+</script>
+
+</body></html>
